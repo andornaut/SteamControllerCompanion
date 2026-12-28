@@ -5,8 +5,6 @@
 
 Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the four back buttons of the 2026 Steam Controller do. It also switches Steam and WoW between gamepad mode and mouse and keyboard mode together.
 
-[![Switching to gamepad mode](./screenshots/switch.png)](./screenshots/switch.png)
-
 ## Features
 
 - Opens your map or bags, mounts up or starts running with the [back buttons](#controls)

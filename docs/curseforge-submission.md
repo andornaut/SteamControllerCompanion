@@ -6,19 +6,19 @@ The description is for version 0.0.1.
 
 ## Project
 
-| Field                 | Value                                                                                  |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| Name                  | Steam Controller Companion                                                             |
-| Summary               | [Copy from below](#summary)                                                            |
-| Description           | [Copy from below](#description), as Markdown                                           |
-| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                                         |
-| Main category         | Miscellaneous                                                                          |
-| Additional categories | None                                                                                   |
-| License               | MIT License                                                                            |
-| Project distribution  | Allow distribution to 3rd party                                                        |
-| Source                | `https://github.com/andornaut/SteamControllerCompanion`                                |
-| Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues`                         |
-| Images                | [`switch.png`](../screenshots/switch.png), [`options.png`](../screenshots/options.png) |
+| Field                 | Value                                                          |
+| --------------------- | -------------------------------------------------------------- |
+| Name                  | Steam Controller Companion                                     |
+| Summary               | [Copy from below](#summary)                                    |
+| Description           | [Copy from below](#description), as Markdown                   |
+| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                 |
+| Main category         | Miscellaneous                                                  |
+| Additional categories | None                                                           |
+| License               | MIT License                                                    |
+| Project distribution  | Allow distribution to 3rd party                                |
+| Source                | `https://github.com/andornaut/SteamControllerCompanion`        |
+| Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues` |
+| Images                | [`options.png`](../screenshots/options.png)                    |
 
 ### Summary
 
@@ -62,7 +62,7 @@ In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option, so 
 
 ## More
 
-To fill WoW's gamepad bars automatically, see the separate add-on [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars).
+To fill WoW's gamepad bars automatically, see the separate add-on [Gamepad Auto Bars](https://www.curseforge.com/wow/addons/gamepad-auto-bars).
 
 The [source and the full guide](https://github.com/andornaut/SteamControllerCompanion) are on GitHub, where you can also report problems.
 
