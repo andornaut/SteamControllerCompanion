@@ -66,7 +66,7 @@ local function CheckLayout()
 	local game = wow.new()
 	-- Distinct actions identify each back button independently of the defaults.
 	local actions = {
-		l4 = "TOGGLEQUESTLOG", l5 = "OPENALLBAGS", r4 = "TOGGLEAUTORUN", r5 = "TOGGLEWORLDMAP", view = "EDITBARS",
+		l4 = "TOGGLEQUESTLOG", l5 = "OPENALLBAGS", r4 = "TOGGLEAUTORUN", r5 = "TOGGLEWORLDMAP", view = "OPTIONS",
 	}
 	SteamControllerCompanionDB = actions
 	game.login()
@@ -93,7 +93,7 @@ local function CheckLayout()
 	Check("Gamepad", "button_back_left", "Full_Press", actions.l5)
 	Check("Gamepad", "button_back_right_upper", "Full_Press", actions.r4)
 	Check("Gamepad", "button_back_right", "Full_Press", actions.r5)
-	Check("Gamepad", "button_menu", "Long_Press", "CLICK GamepadActionBarEditFrameEnterEditMode")
+	Check("Gamepad", "button_menu", "Long_Press", "CLICK SteamControllerCompanionOptionsButton")
 	Check("Gamepad", "button_escape", "Long_Press", "CLICK SteamControllerCompanionModeButton:mouse", "Desktop")
 	Check("Desktop", "button_escape", "Long_Press", "CLICK SteamControllerCompanionModeButton:gamepad", "Gamepad")
 end

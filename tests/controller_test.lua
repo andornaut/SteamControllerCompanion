@@ -10,7 +10,7 @@ function tests.the_layouts_keys_work_without_any_setup()
 		["CTRL-SHIFT-F5"] = "TOGGLEAUTORUN",
 		["CTRL-SHIFT-F7"] = "TOGGLEWORLDMAP",
 		["CTRL-SHIFT-F8"] = "OPENALLBAGS",
-		["CTRL-SHIFT-F4"] = "CLICK GamepadActionBarEditFrameEnterEditMode",
+		["CTRL-SHIFT-F4"] = "CLICK SteamControllerCompanionOptionsButton",
 	}) do
 		assert(game.bindings[key] == action, key)
 	end
@@ -27,13 +27,13 @@ end
 
 function tests.only_invalid_saved_actions_revert_to_their_button_defaults()
 	local game = wow.new()
-	SteamControllerCompanionDB = { l4 = "UNKNOWN", l5 = "EDITBARS", r4 = "OPENALLBAGS", view = "TRAVEL" }
+	SteamControllerCompanionDB = { l4 = "UNKNOWN", l5 = "OPTIONS", r4 = "OPENALLBAGS", view = "TRAVEL" }
 	game.login()
 	assert(#game.printed == 3)
 	assert(game.bindings["CTRL-SHIFT-F5"] == "TOGGLEAUTORUN")
 	assert(game.option("L5 (lower left back button)").text == "Travel (mount or form)")
 	assert(game.bindings["CTRL-SHIFT-F7"] == "OPENALLBAGS")
-	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK GamepadActionBarEditFrameEnterEditMode")
+	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK SteamControllerCompanionOptionsButton")
 end
 
 function tests.travel_prefers_a_usable_mount_then_a_spell()
@@ -385,7 +385,7 @@ function tests.the_holds_offer_only_what_the_back_buttons_do_not()
 		dropdown:OnClick()
 		return choices
 	end
-	local names = { "Edit the gamepad bars", "Open this add-on's options" }
+	local names = { "Open this add-on's options" }
 	local held, pressed = GetChoices("Hold View"), GetChoices("R5 (lower right back button)")
 	for _, name in ipairs(names) do
 		assert(held[name] and not pressed[name], name)
@@ -394,10 +394,9 @@ function tests.the_holds_offer_only_what_the_back_buttons_do_not()
 	assert(next(held) == nil)
 end
 
-function tests.a_hold_opens_the_options()
+function tests.holding_view_opens_the_options_by_default()
 	local game = wow.new()
 	game.login()
-	game.choose("Hold View", "Open this add-on's options")
 	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK SteamControllerCompanionOptionsButton")
 	game.SteamControllerCompanionOptionsButton.OnClick()
 	assert(game.opened == 7)

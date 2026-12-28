@@ -12,7 +12,7 @@ Steam Controller Companion is an add-on for World of Warcraft: Forever that lets
 - Opens your map or bags, mounts up or starts running with the [back buttons](#controls)
 - Moves the pointer with the right pad and zooms with the left pad. [Tap](#clicks) either pad once to select something or twice to use it
 - [Switches](#switching-modes) both Steam and WoW between gamepad mode and mouse and keyboard mode when you hold <kbd>Menu</kbd>
-- Opens WoW's gamepad bar editor when you hold <kbd>View</kbd>
+- Opens the add-on's [options](#configuration) when you hold <kbd>View</kbd>
 - Lets you [choose](#configuration) what each back button and holding <kbd>View</kbd> do
 
 ## Getting started
@@ -48,7 +48,7 @@ The add-on's layout is based on Steam's Desktop Layout. It has the same two mode
 | <kbd>L5</kbd>                              | Travel                                                   |
 | <kbd>R4</kbd>                              | Map                                                      |
 | <kbd>R5</kbd>                              | Bags                                                     |
-| Hold <kbd>View</kbd>                       | Edit the gamepad bars                                    |
+| Hold <kbd>View</kbd>                       | Open this add-on's options                               |
 | Hold <kbd>Menu</kbd>                       | Switch to desktop mode and WoW's mouse and keyboard mode |
 | All others, and a short press of those two | WoW's usual controls                                     |
 
@@ -84,12 +84,12 @@ If you reconnect the controller or wake your computer, check that WoW sees the g
 
 ## Configuration
 
-Outside combat, open the options with `/scc` or from the add-on menu by the minimap. The options apply to every character on your account.
+Outside combat, open the options by holding <kbd>View</kbd>, with `/scc` or from the add-on menu by the minimap. The options apply to every character on your account.
 
 | Option                                                        | Choices                                                                                                                             |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
-| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
+| Hold <kbd>View</kbd>                                          | Open this add-on's options                                                                                                          |
 | Reset to defaults                                             | Resets every option on the page. Choose it, then "Press again to reset"                                                             |
 
 [![Options](./screenshots/options.png)](./screenshots/options.png)

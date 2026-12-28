@@ -21,7 +21,6 @@ ns.BUTTON_ACTIONS = {
 	{ "TOGGLEGUILDTAB", "Guild" },
 }
 ns.HOLD_ACTIONS = {
-	{ "EDITBARS", "Edit the gamepad bars" },
 	{ "OPTIONS", "Open this add-on's options" },
 }
 -- The add-on cannot see these buttons itself. The add-on's layout in Steam sends these keys for them. The
@@ -31,7 +30,7 @@ ns.CONTROLLER_BUTTONS = {
 	{ id = "l5", key = "CTRL-SHIFT-F6", name = "L5 (lower left back button)", default = "TRAVEL" },
 	{ id = "r4", key = "CTRL-SHIFT-F7", name = "R4 (upper right back button)", default = "TOGGLEWORLDMAP" },
 	{ id = "r5", key = "CTRL-SHIFT-F8", name = "R5 (lower right back button)", default = "OPENALLBAGS" },
-	{ id = "view", key = "CTRL-SHIFT-F4", name = "Hold View", default = "EDITBARS", isHold = true },
+	{ id = "view", key = "CTRL-SHIFT-F4", name = "Hold View", default = "OPTIONS", isHold = true },
 }
 local TRAVEL_SPELLS = { 783, 2645 } -- Travel Form, Ghost Wolf
 local INTERACT_CVAR = "interactOnLeftClick"
@@ -187,7 +186,6 @@ local CLICKS = {
 	NONE = nothingButton:GetName(),
 	OPTIONS = optionsButton:GetName(),
 	CALENDAR = "GameTimeFrame", -- The minimap calendar button has no named binding.
-	EDITBARS = "GamepadActionBarEditFrameEnterEditMode", -- WoW's own
 }
 
 -- In gamepad mode, turn off left-click interaction so WoW handles selection and ground targeting.
