@@ -3,7 +3,7 @@
 [![Test](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
-Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft Forever. It also keeps WoW's controls in sync when you switch modes in Steam.
+Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft: Forever. It also keeps WoW's controls in sync when you switch modes in Steam.
 
 You'll need Steam and a 2026 Steam Controller.
 

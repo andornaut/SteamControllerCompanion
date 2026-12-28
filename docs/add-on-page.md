@@ -1,6 +1,6 @@
 # Steam Controller Companion
 
-Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft Forever.
+Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft: Forever.
 
 You'll need Steam and a 2026 Steam Controller.
 
@@ -9,7 +9,7 @@ You'll need Steam and a 2026 Steam Controller.
 - Hold Menu to switch Steam and WoW from gamepad to mouse and keyboard or back again
 - Hold View to open WoW's gamepad bar editor
 
-The add-on includes a Steam layout. Follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the layout to Steam. We've only tested this on Linux.
+The add-on includes a Steam layout. Follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the layout to Steam.
 
 Type `/scc` in WoW to change your settings.
 
