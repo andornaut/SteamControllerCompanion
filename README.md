@@ -14,7 +14,7 @@ You'll need Steam and a 2026 Steam Controller.
 - Hold <kbd>Menu</kbd> to switch between gamepad mode and mouse and keyboard controls in both Steam and WoW
 - Hold <kbd>View</kbd> to open WoW's gamepad bar editor
 
-[Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) fills WoW's gamepad bars for you. You can use either add-on on its own or both together.
+Pair Steam Controller Companion with [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) to get configurable back buttons and gamepad bars that fill automatically. Each add-on also works on its own.
 
 ## Getting started
 
