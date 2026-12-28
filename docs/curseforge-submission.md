@@ -81,7 +81,7 @@ Download the archive from the GitHub release, or run `make package` to build it.
 | Game version | WoW Forever 1.60.1 and 1.60.2, which are `Interface` 16001 and 16002 in the add-on's `.toc` file |
 | Changelog    | Copy the notes of the GitHub release, as Markdown                                                |
 
-Archive the old file only once CurseForge shows the new one as Approved.
+Until CurseForge has approved the project, archive the old file as soon as the new one is uploaded. After that, archive it only once the new file shows as Approved.
 
 ## Wago Addons
 
