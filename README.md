@@ -136,6 +136,6 @@ Set a repository variable and a secret for each site. The workflow skips any sit
 - CurseForge uses `CURSEFORGE_PROJECT_ID` and `CURSEFORGE_TOKEN`
 - Wago Addons uses `WAGO_PROJECT_ID` and `WAGO_TOKEN`
 
-The [publishing guide](./docs/publishing.md) covers both sites and manual uploads. When you edit [the add-on description](./docs/add-on-page.md), paste the updated text into both sites.
+The [CurseForge submission guide](./docs/curseforge-submission.md) has the project details, summary and description to paste into the form. The [Wago submission guide](./docs/wago-submission.md) lists what differs there. When you edit the summary or description, paste the updated text into both sites.
 
 This add-on is not affiliated with Blizzard Entertainment or Valve.
