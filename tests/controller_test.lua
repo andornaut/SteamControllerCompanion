@@ -6,12 +6,12 @@ function tests.the_layouts_keys_work_without_any_setup()
 	game.login()
 	for key, action in pairs({
 		["BUTTON1"] = "TARGETMOUSEOVER",
-		["CTRL-F11"] = "CLICK SteamControllerCompanionModeButton:mouse",
+		["CTRL-SHIFT-F9"] = "CLICK SteamControllerCompanionModeButton:mouse",
 		["CTRL-SHIFT-F10"] = "CLICK SteamControllerCompanionModeButton:gamepad",
-		["CTRL-SHIFT-F11"] = "TOGGLEAUTORUN",
-		["CTRL-F12"] = "TOGGLEWORLDMAP",
-		["SHIFT-F12"] = "OPENALLBAGS",
-		["CTRL-SHIFT-F12"] = "CLICK GamepadActionBarEditFrameEnterEditMode",
+		["CTRL-SHIFT-F5"] = "TOGGLEAUTORUN",
+		["CTRL-SHIFT-F7"] = "TOGGLEWORLDMAP",
+		["CTRL-SHIFT-F8"] = "OPENALLBAGS",
+		["CTRL-SHIFT-F4"] = "CLICK GamepadActionBarEditFrameEnterEditMode",
 	}) do
 		assert(game.bindings[key] == action, key)
 	end
@@ -21,13 +21,13 @@ function tests.travel_prefers_a_usable_mount_then_a_spell()
 	local game = wow.new()
 	game.mounts = { 5 }
 	game.login()
-	assert(game.bindings["SHIFT-F11"] == "CLICK SteamControllerCompanionNothingButton")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "CLICK SteamControllerCompanionNothingButton")
 	game.travelSpell = 2645
 	game.fire("SPELLS_CHANGED")
-	assert(game.bindings["SHIFT-F11"] == "SPELL Spell 2645")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "SPELL Spell 2645")
 	game.level = 40
 	game.fire("PLAYER_LEVEL_UP")
-	assert(game.bindings["SHIFT-F11"] == "CLICK SteamControllerCompanionMountButton")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "CLICK SteamControllerCompanionMountButton")
 	game.SteamControllerCompanionMountButton.OnClick()
 	assert(game.mounted)
 end
@@ -35,7 +35,7 @@ end
 function tests.a_button_switches_gamepad_mode_except_in_combat()
 	local game = wow.new()
 	game.login()
-	assert(game.bindings["CTRL-F11"] == "CLICK SteamControllerCompanionModeButton:mouse")
+	assert(game.bindings["CTRL-SHIFT-F9"] == "CLICK SteamControllerCompanionModeButton:mouse")
 	local function Click(isDown)
 		game.SteamControllerCompanionModeButton.OnClick(nil, "mouse", isDown)
 		return game.cvars.InputDeviceInterfaceStyle
@@ -223,18 +223,18 @@ function tests.a_choice_changes_a_button_after_combat()
 	game.login()
 	game.inCombat = true
 	game.choose("R4 (upper right back button)", "Bags")
-	assert(game.bindings["CTRL-F12"] == "TOGGLEWORLDMAP")
+	assert(game.bindings["CTRL-SHIFT-F7"] == "TOGGLEWORLDMAP")
 	game.inCombat = false
 	game.fire("PLAYER_REGEN_ENABLED")
-	assert(game.bindings["CTRL-F12"] == "OPENALLBAGS")
+	assert(game.bindings["CTRL-SHIFT-F7"] == "OPENALLBAGS")
 end
 
--- WoW uses the binding of F12 for an unbound Ctrl-F12.
+-- WoW uses the binding of F7 for an unbound Ctrl-Shift-F7.
 function tests.none_binds_a_button_that_does_nothing()
 	local game = wow.new()
 	game.login()
 	game.choose("R4 (upper right back button)", "None")
-	assert(game.bindings["CTRL-F12"] == "CLICK SteamControllerCompanionNothingButton")
+	assert(game.bindings["CTRL-SHIFT-F7"] == "CLICK SteamControllerCompanionNothingButton")
 end
 
 function tests.the_holds_offer_only_what_the_back_buttons_do_not()
@@ -261,7 +261,7 @@ function tests.a_hold_opens_the_options()
 	local game = wow.new()
 	game.login()
 	game.choose("Hold View", "Open Steam Controller Companion options")
-	assert(game.bindings["CTRL-SHIFT-F12"] == "CLICK SteamControllerCompanionOptionsButton")
+	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK SteamControllerCompanionOptionsButton")
 	game.SteamControllerCompanionOptionsButton.OnClick()
 	assert(game.opened == 7)
 end
@@ -278,7 +278,7 @@ function tests.a_second_press_resets_the_options()
 	button:OnClick()
 	assert(SteamControllerCompanionDB.r4 == "TOGGLEWORLDMAP")
 	assert(game.option("R4 (upper right back button)").text == "Map")
-	assert(game.bindings["CTRL-F12"] == "TOGGLEWORLDMAP")
+	assert(game.bindings["CTRL-SHIFT-F7"] == "TOGGLEWORLDMAP")
 end
 
 function tests.every_dropdown_offers_its_default()

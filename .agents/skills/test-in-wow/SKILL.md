@@ -22,7 +22,7 @@ Run `make check` first. The Lua tests use a stand-in for WoW's API, so they cann
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `install`               | Copy the add-on into the AddOns folder and compare the files. Set `WOW_FOREVER_DIR` to the `_forever_` folder |
 | `chat TEXT`             | Type a chat line, such as `/reload` or `/scc`                                                                 |
-| `key KEY`               | Press a key in `xdotool` syntax, such as `shift+F12`                                                          |
+| `key KEY`               | Press a key in `xdotool` syntax, such as `shift+F8`                                                           |
 | `click X Y`, `move X Y` | Use the pointer. The click is held, because WoW misses instant ones                                           |
 | `shot FILE`             | Save a screenshot. Crop and shrink it before reading it                                                       |
 | `quit`                  | Leave the game                                                                                                |
@@ -33,7 +33,7 @@ Run `make check` first. The Lua tests use a stand-in for WoW's API, so they cann
 1. Take a screenshot to find positions, since they depend on the resolution and UI scale
 1. Before holding a movement key or pressing Return, check in a screenshot that the chat box is empty and not in use, because what is typed there is said aloud. In gamepad mode it can keep the focus after `chat`
 1. Before clicking, check that no menu or window opened under the pointer. Escape opens the game menu when nothing else is open
-1. Send the layout's keys to test buttons without a controller: `ctrl+shift+F11` L4, `ctrl+F12` R4, `shift+F11` L5, `shift+F12` R5, `ctrl+shift+F12` holding View, `ctrl+F11` holding Menu in gamepad mode, `ctrl+shift+F10` holding it in desktop mode
+1. Send the layout's keys to test buttons without a controller: `ctrl+shift+F5` L4, `ctrl+shift+F6` L5, `ctrl+shift+F7` R4, `ctrl+shift+F8` R5, `ctrl+shift+F4` holding View, `ctrl+shift+F9` holding Menu in gamepad mode, `ctrl+shift+F10` holding it in desktop mode
 1. Point at the player's own portrait to test selecting. Press Escape first, so nothing is selected
 
 Look for the popup "has been blocked from an action only available to the Blizzard UI" and for "Interface action failed because of an AddOn" in chat. Either means that the add-on tainted a protected action. The popup's first button disables the add-on, so press Ignore or enter `/reload`.

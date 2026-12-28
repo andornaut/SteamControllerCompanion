@@ -77,13 +77,15 @@ Type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your se
 
 ## Keys sent by the layout
 
-| Control                                     | Key                                                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| <kbd>L4</kbd>                               | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F11</kbd>                                                  |
-| <kbd>L5</kbd>, <kbd>R4</kbd>, <kbd>R5</kbd> | <kbd>Shift</kbd>+<kbd>F11</kbd>, <kbd>Ctrl</kbd>+<kbd>F12</kbd>, <kbd>Shift</kbd>+<kbd>F12</kbd> |
-| Hold <kbd>Menu</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>F11</kbd>                                                                   |
-| Hold <kbd>Menu</kbd> in desktop mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd>                                                  |
-| Hold <kbd>View</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd>                                                  |
+| Control                              | Key                                             |
+| ------------------------------------ | ----------------------------------------------- |
+| <kbd>L4</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F5</kbd>  |
+| <kbd>L5</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F6</kbd>  |
+| <kbd>R4</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F7</kbd>  |
+| <kbd>R5</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F8</kbd>  |
+| Hold <kbd>Menu</kbd> in gamepad mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F9</kbd>  |
+| Hold <kbd>Menu</kbd> in desktop mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd> |
+| Hold <kbd>View</kbd> in gamepad mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>  |
 
 The add-on overrides your bindings for the keys it uses. To get your bindings back, disable Steam Controller Companion in WoW's add-on list.
 

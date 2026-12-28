@@ -408,7 +408,8 @@
 						"bindings"
 						{
 							"binding"		"key_press LEFT_CONTROL"
-							"binding"		"key_press F11"
+							"binding"		"key_press LEFT_SHIFT"
+							"binding"		"key_press F9"
 							"binding"		"controller_action CHANGE_PRESET 2 1 1"
 						}
 					}
@@ -431,7 +432,7 @@
 						{
 							"binding"		"key_press LEFT_CONTROL"
 							"binding"		"key_press LEFT_SHIFT"
-							"binding"		"key_press F12"
+							"binding"		"key_press F4"
 						}
 					}
 				}
@@ -472,7 +473,7 @@
 						{
 							"binding"		"key_press LEFT_CONTROL"
 							"binding"		"key_press LEFT_SHIFT"
-							"binding"		"key_press F11"
+							"binding"		"key_press F5"
 						}
 					}
 				}
@@ -486,7 +487,8 @@
 						"bindings"
 						{
 							"binding"		"key_press LEFT_CONTROL"
-							"binding"		"key_press F12"
+							"binding"		"key_press LEFT_SHIFT"
+							"binding"		"key_press F7"
 						}
 					}
 				}
@@ -499,8 +501,9 @@
 					{
 						"bindings"
 						{
+							"binding"		"key_press LEFT_CONTROL"
 							"binding"		"key_press LEFT_SHIFT"
-							"binding"		"key_press F11"
+							"binding"		"key_press F6"
 						}
 					}
 				}
@@ -513,8 +516,9 @@
 					{
 						"bindings"
 						{
+							"binding"		"key_press LEFT_CONTROL"
 							"binding"		"key_press LEFT_SHIFT"
-							"binding"		"key_press F12"
+							"binding"		"key_press F8"
 						}
 					}
 				}

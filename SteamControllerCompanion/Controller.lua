@@ -2,7 +2,7 @@
 local _, ns = ...
 
 -- Holding Menu changes Steam's own mode and sends the key of the WoW mode that goes with it.
-local GAMEPAD_KEY, MOUSE_KEY = "CTRL-SHIFT-F10", "CTRL-F11"
+local GAMEPAD_KEY, MOUSE_KEY = "CTRL-SHIFT-F10", "CTRL-SHIFT-F9"
 -- Values other than TRAVEL and those in CLICKS are the names of WoW's own bindings.
 ns.BUTTON_ACTIONS = {
 	{ "NONE", "None" },
@@ -23,11 +23,11 @@ ns.HOLD_ACTIONS = {
 -- The add-on cannot see these buttons itself. The add-on's layout in Steam sends these keys for them. The
 -- options list them in this order, which is Steam's.
 ns.CONTROLLER_BUTTONS = {
-	{ id = "l4", key = "CTRL-SHIFT-F11", name = "L4 (upper left back button)", default = "TOGGLEAUTORUN" },
-	{ id = "l5", key = "SHIFT-F11", name = "L5 (lower left back button)", default = "TRAVEL" },
-	{ id = "r4", key = "CTRL-F12", name = "R4 (upper right back button)", default = "TOGGLEWORLDMAP" },
-	{ id = "r5", key = "SHIFT-F12", name = "R5 (lower right back button)", default = "OPENALLBAGS" },
-	{ id = "view", key = "CTRL-SHIFT-F12", name = "Hold View", default = "EDITBARS", isHold = true },
+	{ id = "l4", key = "CTRL-SHIFT-F5", name = "L4 (upper left back button)", default = "TOGGLEAUTORUN" },
+	{ id = "l5", key = "CTRL-SHIFT-F6", name = "L5 (lower left back button)", default = "TRAVEL" },
+	{ id = "r4", key = "CTRL-SHIFT-F7", name = "R4 (upper right back button)", default = "TOGGLEWORLDMAP" },
+	{ id = "r5", key = "CTRL-SHIFT-F8", name = "R5 (lower right back button)", default = "OPENALLBAGS" },
+	{ id = "view", key = "CTRL-SHIFT-F4", name = "Hold View", default = "EDITBARS", isHold = true },
 }
 local TRAVEL_SPELLS = { 783, 2645 } -- Travel Form, Ghost Wolf
 local MODE_CVAR = "InputDeviceInterfaceStyle"
@@ -55,7 +55,7 @@ end)
 local optionsButton = CreateFrame("Button", "SteamControllerCompanionOptionsButton")
 optionsButton:SetScript("OnClick", function() ns.OpenOptions() end)
 
--- Without a binding, WoW uses that of the same key with fewer modifiers. Shift-F11 would open a bag, as F11 does.
+-- Without a binding, WoW uses that of the same key with fewer modifiers. Ctrl-Shift-F8 could open a bag, as F8 does.
 local nothingButton = CreateFrame("Button", "SteamControllerCompanionNothingButton")
 
 function ns.IsGamepadMode()
@@ -114,7 +114,7 @@ local function CorrectMode(isGamepad)
 end
 
 -- Holding Menu presses these itself, and its own key decides the mode.
-local LAYOUT_KEYS = { LCTRL = true, LSHIFT = true, F10 = true, F11 = true }
+local LAYOUT_KEYS = { LCTRL = true, LSHIFT = true, F9 = true, F10 = true }
 listener:SetScript("OnKeyDown", function(_, key)
 	if not LAYOUT_KEYS[key] then
 		CorrectMode(afterCombat)
