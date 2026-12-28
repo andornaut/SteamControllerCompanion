@@ -47,7 +47,7 @@ The add-on's layout is based on Steam's Desktop Layout. It has the same two mode
 
 In desktop mode, you get Steam's usual controls. Hold <kbd>Menu</kbd> to switch both Steam and WoW back to gamepad mode.
 
-If you own a mount you can ride, Travel asks WoW to summon a random favorite. Press Travel again to dismount. Without a usable mount, Travel casts Travel Form or Ghost Wolf. If you know neither spell, it does nothing.
+Travel asks WoW to summon a random favorite mount. Press it again to dismount. If you can't mount where you are, Travel tries Travel Form or Ghost Wolf if you know the spell.
 
 ### Switching modes
 
@@ -59,7 +59,9 @@ If Steam starts in gamepad mode but WoW still expects a mouse and keyboard, pres
 
 ### Clicks
 
-In gamepad mode, a left click in the world only selects your target, even if "Interact on Left Click" is on. To turn the camera, hold down the right mouse button and drag. Windows and buttons still respond to clicks as usual.
+In gamepad mode, tap either pad once to select a target. Tap twice to interact. Windows and buttons still respond to clicks as usual.
+
+For ground spells, turn off "Interact on Left Click" in WoW. This lets WoW handle the click that places the spell. You can also drag the left mouse button to turn the camera. If you keep the setting on, the add-on uses left click to select targets and you can turn the camera by dragging the right mouse button.
 
 Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-on can't change them.
 
@@ -67,11 +69,17 @@ Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-o
 
 Outside combat, type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your settings apply to all your characters.
 
-| Option                                                        | Choices                                                                                     |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Auto-run, Bags, Character, Friends, Group finder, Map, Quest log, Spellbook, Travel or None |
-| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                    |
-| Reset to defaults                                             | Press it twice to reset every option                                                        |
+| Option                                                        | Choices                                                                                                                             |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
+| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
+| Reset to defaults                                             | Press it twice to reset every option                                                                                                |
+
+### Check your controller
+
+Open `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button, then reopen the options if needed. The last back button shows which shortcut reached WoW. A keyboard can send the same shortcut.
+
+If you reconnect the controller or wake your computer, check that WoW sees the gamepad again. If Steam is in gamepad mode, press a gamepad button to get WoW back into that mode.
 
 ## Keys sent by the layout
 
@@ -100,7 +108,7 @@ make package  # build dist/SteamControllerCompanion-<version>.zip and its SHA-25
 
 `npm install` adds a commit hook that formats the staged files with Prettier.
 
-The [tests](./tests) use a [stand-in for WoW's API](./tests/wow.lua). Run [`scripts/compare-layout`](./scripts/compare-layout) to compare the add-on's layout to the Desktop Layout on your computer.
+The [tests](./tests) use a [stand-in for WoW's API](./tests/wow.lua). They also check that the bundled Steam layout sends the keys the add-on expects for all four back buttons, View and both Menu holds. Run [`scripts/compare-layout`](./scripts/compare-layout) to compare the add-on's layout to the Desktop Layout on your computer.
 
 After you add or edit Lua files in the `AddOns` folder, type `/reload` in WoW. Restart WoW to pick up new images.
 

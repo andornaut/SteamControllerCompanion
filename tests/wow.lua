@@ -40,6 +40,16 @@ local function AddControls(game, frames)
 		end
 	end
 
+	function game.pressKey(key, modifiers)
+		game.modifiers = modifiers
+		for _, frame in ipairs(frames) do
+			if frame.keyboard and frame:IsVisible() then
+				frame:OnKeyDown(key)
+			end
+		end
+		game.modifiers = nil
+	end
+
 	function game.hasText(part, isShown)
 		for _, widget in ipairs(isShown and game.shownFrames() or frames) do
 			for _, region in ipairs(widget.regions) do
@@ -124,7 +134,8 @@ local function GetInterface(game, frames)
 		CreateFrame = function(_, name, parent, template)
 			local frame = Widget()
 			if template == "InsecureKeyboardInputPropagatorTemplate" then
-				game.listener = frame
+				frame.EnableKeyboard = function(_, enabled) frame.keyboard = enabled end
+				frame.EnableGamePadButton = function() game.listener = frame end
 			end
 			frame.parent, frame.shown = parent, true
 			frame.events = {}
@@ -142,6 +153,10 @@ local function GetInterface(game, frames)
 				original(...)
 				hook(...)
 			end
+		end,
+		C_GamePad = { GetAllDeviceIDs = function() return game.devices end },
+		CreateKeyChordStringUsingMetaKeyState = function(key)
+			return game.modifiers and game.modifiers .. "-" .. key or key
 		end,
 		GetTime = function() return game.time end,
 		InCombatLockdown = function() return game.inCombat end,
@@ -225,13 +240,16 @@ end
 -- Mounts and travel spells.
 local function GetTravel(game)
 	return {
-		IsMounted = function() return false end,
+		IsMounted = function() return game.mounted end,
+		Dismount = function() game.mounted = false end,
 		C_Spell = { GetSpellName = function(id) return "Spell " .. id end },
 		C_SpellBook = { IsSpellKnown = function(id) return game.travelSpell == id end },
 		C_MountJournal = {
 			GetMountIDs = function() return game.mounts end,
 			GetMountInfoByID = function() return nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, true end,
-			GetMountUsabilityByID = function() return game.level >= 40 end,
+			GetMountUsabilityByID = function(_, checkIndoors)
+				return game.level >= 40 and not game.mountsBlocked and not (checkIndoors and game.indoors)
+			end,
 			SummonByID = function(id) game.summonedID = id end,
 		},
 	}
@@ -241,6 +259,7 @@ local wow = {}
 
 function wow.new()
 	local game = {
+		devices = {},
 		mounts = {}, level = 14, time = 0, printed = {}, bindings = {}, inCombat = false,
 		cvars = { InputDeviceInterfaceStyle = "1" }, cvarWrites = 0,
 	}

@@ -1,6 +1,35 @@
 -- The options, opened with /scc or from WoW's add-on menu. Loads last: Controller.lua sets the defaults it shows.
 local _, ns = ...
-local category
+local category, gamepadStatus
+
+local function GamepadStatus()
+	return #C_GamePad.GetAllDeviceIDs() > 0 and "WoW detects a gamepad." or "WoW detects no gamepad."
+end
+
+function ns.RefreshGamepadStatus()
+	gamepadStatus:SetText(GamepadStatus())
+end
+
+local function AddDiagnostics()
+	gamepadStatus = ns.AddText(GamepadStatus())
+	local lastKey = ns.AddText("Last back button key: none yet")
+	local buttons = {}
+	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
+		if not button.isHold then
+			buttons[button.key:match("[^-]+$")] = button
+		end
+	end
+
+	-- Observe only the layout's back button keys. WoW still runs the binding, even with the page closed.
+	local listener = CreateFrame("Frame", nil, nil, "InsecureKeyboardInputPropagatorTemplate")
+	listener:EnableKeyboard(true)
+	listener:SetScript("OnKeyDown", function(_, key)
+		local button = buttons[key]
+		if button and CreateKeyChordStringUsingMetaKeyState(key) == button.key then
+			lastKey:SetText("Last back button key: " .. button.id:upper() .. " (" .. button.key .. ")")
+		end
+	end)
+end
 
 local function AddOptions()
 	ns.AddHeading("Buttons")
@@ -9,10 +38,11 @@ local function AddOptions()
 	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
 		ns.AddDropdown(button.name, button.isHold and ns.HOLD_ACTIONS or ns.BUTTON_ACTIONS, SteamControllerCompanionDB,
 			button.id, button.default, ns.ApplyController, button.isHold and "Not available in combat."
-			or "Travel uses your mount. Without one, it uses Travel Form or Ghost Wolf.")
+			or "If you can't mount here, Travel tries Travel Form or Ghost Wolf.")
 	end
 
 	ns.AddHeading("Setup")
+	AddDiagnostics()
 	ns.AddText("The buttons only work with the \"World of Warcraft Forever - Steam Controller Companion\" layout in "
 		.. "Steam. To set it up:\n\n"
 		.. "1. Copy the file in this add-on's SteamLayout folder into Steam's controller_base/templates folder\n"
@@ -37,8 +67,15 @@ end
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
-frame:SetScript("OnEvent", function()
+frame:SetScript("OnEvent", function(self, event)
+	if event ~= "PLAYER_LOGIN" then
+		ns.RefreshGamepadStatus()
+		return
+	end
 	AddOptions()
+	self:RegisterEvent("GAME_PAD_CONNECTED")
+	self:RegisterEvent("GAME_PAD_DISCONNECTED")
+	self:RegisterEvent("PLAYER_ENTERING_WORLD")
 	SLASH_STEAMCONTROLLERCOMPANION1 = "/scc"
 	SlashCmdList.STEAMCONTROLLERCOMPANION = ns.OpenOptions
 	SteamControllerCompanion_OpenOptions = ns.OpenOptions -- Named in the .toc for the add-on menu

@@ -139,6 +139,7 @@ function ns.AddText(text)
 	paragraph:SetSpacing(3)
 	paragraph:SetText(text)
 	height = height + paragraph:GetStringHeight() + 10
+	return paragraph
 end
 
 -- By label, with None last.
@@ -233,6 +234,7 @@ page.OnDefault = ResetAll
 
 local isAnchored = false
 page:SetScript("OnShow", function()
+	ns.RefreshGamepadStatus()
 	if not CanMoveCursor() then
 		return
 	end

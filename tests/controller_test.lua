@@ -32,6 +32,67 @@ function tests.travel_prefers_a_usable_mount_then_a_spell()
 	assert(game.summonedID == 0, "expected a random favorite mount")
 end
 
+function tests.travel_updates_when_mounting_changes_in_the_same_zone_or_across_zones()
+	local game = wow.new()
+	game.mounts, game.level, game.travelSpell = { 5 }, 40, 2645
+	game.login()
+	local key = "CTRL-SHIFT-F6"
+	local mount = "CLICK SteamControllerCompanionMountButton"
+	game.indoors = true
+	game.fire("ZONE_CHANGED_INDOORS")
+	assert(game.bindings[key] == "SPELL Spell 2645")
+	game.indoors = false
+	game.fire("ZONE_CHANGED")
+	assert(game.bindings[key] == mount)
+	game.mountsBlocked = true
+	game.fire("ZONE_CHANGED_NEW_AREA")
+	assert(game.bindings[key] == "SPELL Spell 2645")
+	game.mountsBlocked = false
+	game.fire("MOUNT_JOURNAL_USABILITY_CHANGED")
+	assert(game.bindings[key] == mount)
+	game.mountsBlocked = true
+	game.fire("PLAYER_ENTERING_WORLD")
+	assert(game.bindings[key] == "SPELL Spell 2645")
+end
+
+function tests.travel_can_dismount_where_mounting_is_blocked()
+	local game = wow.new()
+	game.mounted, game.travelSpell = true, 783
+	game.login()
+	assert(game.bindings["CTRL-SHIFT-F6"] == "CLICK SteamControllerCompanionMountButton")
+	game.SteamControllerCompanionMountButton.OnClick()
+	assert(game.mounted == false and game.summonedID == nil)
+	game.fire("PLAYER_MOUNT_DISPLAY_CHANGED")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "SPELL Spell 783")
+end
+
+function tests.travel_waits_for_combat_to_end_before_rebinding()
+	local game = wow.new()
+	game.mounts, game.level, game.travelSpell = { 5 }, 40, 783
+	game.login()
+	game.inCombat, game.mountsBlocked = true, true
+	game.fire("MOUNT_JOURNAL_USABILITY_CHANGED")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "CLICK SteamControllerCompanionMountButton")
+	game.inCombat = false
+	game.fire("PLAYER_REGEN_ENABLED")
+	assert(game.bindings["CTRL-SHIFT-F6"] == "SPELL Spell 783")
+end
+
+function tests.back_buttons_can_open_more_windows_instead_of_travel()
+	local game = wow.new()
+	game.login()
+	for label, binding in pairs({
+		Achievements = "TOGGLEACHIEVEMENT",
+		Talents = "TOGGLETALENTS",
+		Calendar = "CLICK GameTimeFrame",
+		Guild = "TOGGLEGUILDTAB",
+	}) do
+		game.choose("L5 (lower left back button)", label)
+		game.fire("MOUNT_JOURNAL_USABILITY_CHANGED")
+		assert(game.bindings["CTRL-SHIFT-F6"] == binding, label)
+	end
+end
+
 function tests.a_button_switches_gamepad_mode_except_in_combat()
 	local game = wow.new()
 	game.login()
@@ -231,6 +292,23 @@ function tests.a_left_click_only_selects_in_gamepad_mode()
 	end
 end
 
+function tests.ground_targeting_keeps_native_clicks_when_left_click_interaction_is_off()
+	local game = wow.new()
+	game.cvars.interactOnLeftClick = "0"
+	game.login()
+	assert(game.bindings.BUTTON1 == nil)
+	game.cvars.interactOnLeftClick = "1"
+	game.fire("CVAR_UPDATE", "interactOnLeftClick")
+	assert(game.bindings.BUTTON1 == "TARGETMOUSEOVER")
+	game.inCombat = true
+	game.cvars.interactOnLeftClick = "0"
+	game.fire("CVAR_UPDATE", "interactOnLeftClick")
+	assert(game.bindings.BUTTON1 == "TARGETMOUSEOVER")
+	EndCombat(game)
+	assert(game.bindings.BUTTON1 == nil)
+	assert(game.cvarWrites == 0)
+end
+
 function tests.a_choice_changes_a_button_after_combat()
 	local game = wow.new()
 	game.cvars.InputDeviceInterfaceStyle = "0"
@@ -402,6 +480,102 @@ function tests.the_slash_command_and_the_addon_menu_open_the_options()
 		open("SteamControllerCompanion", "LeftButton")
 		assert(game.opened == 7, name)
 	end
+end
+
+function tests.only_exact_back_button_keys_update_the_last_key()
+	local game = StartIn(GAMEPAD)
+	assert(game.hasText("Last back button key: none yet"))
+	for index, button in ipairs({ "L4", "L5", "R4", "R5" }) do
+		local key = "F" .. (index + 4)
+		local chord = "CTRL-SHIFT-" .. key
+		local binding = assert(game.bindings[chord])
+		game.pressKey(key, "CTRL-SHIFT")
+		game.page:Show()
+		assert(game.hasText("Last back button key: " .. button .. " (" .. chord .. ")"))
+		assert(game.bindings[chord] == binding)
+	end
+	game.pressKey("F5")
+	game.pressKey("F6", "SHIFT")
+	game.pressKey("F7", "ALT-CTRL-SHIFT")
+	game.pressKey("F4", "CTRL-SHIFT")
+	game.pressKey("F9", "CTRL-SHIFT")
+	assert(game.hasText("Last back button key: R5"))
+	AssertMode(game, GAMEPAD, 0)
+end
+
+function tests.gamepad_status_follows_the_devices_wow_still_sees()
+	local game = wow.new()
+	game.devices = { 2, 3 }
+	game.login()
+	game.page:Show()
+	assert(game.hasText("WoW detects a gamepad."))
+	game.devices = { 3 }
+	game.fire("GAME_PAD_DISCONNECTED")
+	assert(game.hasText("WoW detects a gamepad."))
+	game.devices = {}
+	game.fire("GAME_PAD_DISCONNECTED")
+	assert(game.hasText("WoW detects no gamepad."))
+	game.devices = { 4 }
+	game.fire("GAME_PAD_CONNECTED")
+	assert(game.hasText("WoW detects a gamepad."))
+	game.page:Hide()
+	game.devices = {}
+	game.page:Show()
+	assert(game.hasText("WoW detects no gamepad."))
+	AssertMode(game, GAMEPAD, 0)
+end
+
+function tests.reconnecting_or_reentering_the_world_restores_bindings_and_mode_recovery()
+	for _, event in ipairs({ "GAME_PAD_CONNECTED", "PLAYER_ENTERING_WORLD" }) do
+		local game = StartIn(GAMEPAD)
+		game.choose("R4 (upper right back button)", "Bags")
+		game.fire("GAME_PAD_DISCONNECTED")
+		game.cvars.InputDeviceInterfaceStyle = MOUSE
+		game.bindings = {}
+		game.devices = { 7 }
+		game.fire(event)
+		assert(game.hasText("WoW detects a gamepad."), event)
+		assert(game.bindings["CTRL-SHIFT-F7"] == "OPENALLBAGS", event)
+		assert(not game.bindings.BUTTON1, event)
+		game.pressKey("F7", "CTRL-SHIFT")
+		assert(game.hasText("Last back button key: R4"), event)
+		AssertMode(game, MOUSE, 0, event)
+		Hear(game, "OnGamePadButtonDown", "PAD1")
+		AssertMode(game, GAMEPAD, 1, event)
+	end
+end
+
+function tests.disconnecting_during_a_menu_hold_does_not_block_gamepad_recovery()
+	local game = StartIn(MOUSE)
+	local click = game.SteamControllerCompanionModeButton.OnClick
+	click(nil, "gamepad", true)
+	assert(game.isVisible("Release Menu"))
+	game.devices = { 1 }
+	game.fire("GAME_PAD_DISCONNECTED")
+	assert(game.isVisible("Release Menu"), "another gamepad is still connected")
+	game.devices = {}
+	game.fire("GAME_PAD_DISCONNECTED")
+	assert(not game.isVisible("Release Menu"))
+	click(nil, "gamepad", false)
+	AssertMode(game, MOUSE, 0)
+	game.devices = { 2 }
+	game.fire("GAME_PAD_CONNECTED")
+	Hear(game, "OnGamePadButtonDown", "PAD1")
+	AssertMode(game, GAMEPAD, 1)
+end
+
+function tests.reconnecting_in_combat_keeps_the_pending_menu_change()
+	local game = StartIn(GAMEPAD)
+	game.inCombat = true
+	HoldMenu(game, "mouse")
+	game.fire("GAME_PAD_DISCONNECTED")
+	game.devices = { 5 }
+	game.fire("GAME_PAD_CONNECTED")
+	assert(game.hasText("WoW detects a gamepad."))
+	EndCombat(game)
+	AssertMode(game, GAMEPAD, 0)
+	game.pressKey("SPACE")
+	AssertMode(game, MOUSE, 1)
 end
 
 return tests

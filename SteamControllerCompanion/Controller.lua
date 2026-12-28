@@ -15,6 +15,10 @@ ns.BUTTON_ACTIONS = {
 	{ "TOGGLEQUESTLOG", "Quest log" },
 	{ "TOGGLEGROUPFINDER", "Group finder" },
 	{ "TOGGLESOCIAL", "Friends" },
+	{ "TOGGLEACHIEVEMENT", "Achievements" },
+	{ "TOGGLETALENTS", "Talents" },
+	{ "CALENDAR", "Calendar" },
+	{ "TOGGLEGUILDTAB", "Guild" },
 }
 ns.HOLD_ACTIONS = {
 	{ "EDITBARS", "Edit the gamepad bars" },
@@ -30,6 +34,7 @@ ns.CONTROLLER_BUTTONS = {
 	{ id = "view", key = "CTRL-SHIFT-F4", name = "Hold View", default = "EDITBARS", isHold = true },
 }
 local TRAVEL_SPELLS = { 783, 2645 } -- Travel Form, Ghost Wolf
+local INTERACT_CVAR = "interactOnLeftClick"
 local MODE_CVAR = "InputDeviceInterfaceStyle"
 -- Delay automatic corrections after login or a mode switch to ignore leftover input.
 local QUIET_SECONDS = 2
@@ -155,10 +160,10 @@ modeButton:SetScript("OnClick", function(_, mode, isDown)
 	end
 end)
 
-local function HasMount()
+local function CanMount()
 	for _, id in ipairs(C_MountJournal.GetMountIDs()) do
-		-- An owned mount can need a higher level. Being indoors now does not matter.
-		if select(11, C_MountJournal.GetMountInfoByID(id)) and C_MountJournal.GetMountUsabilityByID(id, false) then
+		local collected = select(11, C_MountJournal.GetMountInfoByID(id))
+		if collected and C_MountJournal.GetMountUsabilityByID(id, true) then
 			return true
 		end
 	end
@@ -166,7 +171,7 @@ local function HasMount()
 end
 
 local function BindTravel(key)
-	if HasMount() then
+	if IsMounted() or CanMount() then
 		SetOverrideBindingClick(frame, true, key, mountButton:GetName())
 		return
 	end
@@ -182,6 +187,7 @@ end
 local CLICKS = {
 	NONE = nothingButton:GetName(),
 	OPTIONS = optionsButton:GetName(),
+	CALENDAR = "GameTimeFrame", -- The minimap calendar button has no named binding.
 	EDITBARS = "GamepadActionBarEditFrameEnterEditMode", -- WoW's own
 }
 
@@ -197,9 +203,8 @@ function ns.ApplyController()
 	UpdateListener()
 	SetOverrideBindingClick(frame, true, GAMEPAD_KEY, modeButton:GetName(), "gamepad")
 	SetOverrideBindingClick(frame, true, MOUSE_KEY, modeButton:GetName(), "mouse")
-	-- A tap on a pad is a left click, which also uses the target while WoW's "Interact on Left Click" is on. This makes
-	-- it only select. Windows and buttons still get normal clicks.
-	if ns.IsGamepadMode() then
+	-- Leave ground spell placement to WoW whenever a single click already just selects.
+	if ns.IsGamepadMode() and C_CVar.GetCVar(INTERACT_CVAR) ~= "0" then
 		SetOverrideBinding(frame, true, "BUTTON1", "TARGETMOUSEOVER")
 	end
 	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
@@ -215,8 +220,15 @@ function ns.ApplyController()
 end
 
 frame:RegisterEvent("PLAYER_LOGIN")
-frame:SetScript("OnEvent", function(_, event)
-	if event == "PLAYER_REGEN_DISABLED" then
+frame:SetScript("OnEvent", function(_, event, cvar)
+	if event == "CVAR_UPDATE" and cvar ~= INTERACT_CVAR then
+		return
+	end
+	if event == "GAME_PAD_DISCONNECTED" and isSwitching and #C_GamePad.GetAllDeviceIDs() == 0 then
+		-- A disconnected controller may never send the release that ends a Menu hold.
+		isSwitching = false
+		notice:Hide()
+	elseif event == "PLAYER_REGEN_DISABLED" then
 		if afterCombat ~= nil then
 			notice:Hide() -- It comes back after this fight
 		end
@@ -236,6 +248,9 @@ frame:SetScript("OnEvent", function(_, event)
 		end
 		for _, name in ipairs({
 			"PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED", "NEW_MOUNT_ADDED", "PLAYER_LEVEL_UP",
+			"MOUNT_JOURNAL_USABILITY_CHANGED", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_ENTERING_WORLD",
+			"ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA",
+			"CVAR_UPDATE", "GAME_PAD_CONNECTED", "GAME_PAD_DISCONNECTED",
 		}) do
 			frame:RegisterEvent(name)
 		end
