@@ -248,7 +248,7 @@ function tests.the_holds_offer_only_what_the_back_buttons_do_not()
 		dropdown:OnClick()
 		return choices
 	end
-	local names = { "Edit the gamepad bars", "Open Steam Controller Companion options" }
+	local names = { "Edit the gamepad bars", "Open this add-on's options" }
 	local held, pressed = GetChoices("Hold View"), GetChoices("R5 (lower right back button)")
 	for _, name in ipairs(names) do
 		assert(held[name] and not pressed[name], name)
@@ -260,7 +260,7 @@ end
 function tests.a_hold_opens_the_options()
 	local game = wow.new()
 	game.login()
-	game.choose("Hold View", "Open Steam Controller Companion options")
+	game.choose("Hold View", "Open this add-on's options")
 	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK SteamControllerCompanionOptionsButton")
 	game.SteamControllerCompanionOptionsButton.OnClick()
 	assert(game.opened == 7)

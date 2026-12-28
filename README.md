@@ -72,7 +72,7 @@ Type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your se
 | Option                                                        | Choices                                                                                     |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Auto-run, Bags, Character, Friends, Group finder, Map, Quest log, Spellbook, Travel or None |
-| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open the Steam Controller Companion options   |
+| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                    |
 | Reset to defaults                                             | Press it twice to reset every option                                                        |
 
 ## Keys sent by the layout

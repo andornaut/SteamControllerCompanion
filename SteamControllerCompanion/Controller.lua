@@ -18,7 +18,7 @@ ns.BUTTON_ACTIONS = {
 }
 ns.HOLD_ACTIONS = {
 	{ "EDITBARS", "Edit the gamepad bars" },
-	{ "OPTIONS", "Open Steam Controller Companion options" },
+	{ "OPTIONS", "Open this add-on's options" },
 }
 -- The add-on cannot see these buttons itself. The add-on's layout in Steam sends these keys for them. The
 -- options list them in this order, which is Steam's.
