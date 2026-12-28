@@ -377,7 +377,7 @@ end
 function tests.holding_view_and_the_back_buttons_offer_the_same_actions()
 	local game = wow.new()
 	game.login()
-	game.choose("Hold View", "Map")
+	game.choose("View (hold)", "Map")
 	assert(game.bindings["CTRL-SHIFT-F4"] == "TOGGLEWORLDMAP")
 	game.choose("R5 (lower right back button)", "Open this add-on's options")
 	assert(game.bindings["CTRL-SHIFT-F8"] == "CLICK SteamControllerCompanionOptionsButton")
@@ -410,7 +410,7 @@ end
 function tests.the_cursor_returns_to_a_dropdown_that_already_has_the_new_hint()
 	local game = wow.new()
 	game.login()
-	local dropdown = game.option("Hold View")
+	local dropdown = game.option("View (hold)")
 	local navigation, hint = _G.SmartNavigation, "unset"
 	local enter = navigation.HandlePanelOpen
 	function navigation.HandlePanelOpen(self, frame)
@@ -419,7 +419,7 @@ function tests.the_cursor_returns_to_a_dropdown_that_already_has_the_new_hint()
 			hint = dropdown.tooltip
 		end
 	end
-	game.choose("Hold View", "Map")
+	game.choose("View (hold)", "Map")
 	assert(hint == nil, tostring(hint))
 end
 

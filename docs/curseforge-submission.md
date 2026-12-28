@@ -2,7 +2,7 @@
 
 What to enter for Steam Controller Companion on [CurseForge](https://authors.curseforge.com/#/projects/1911970), in the order of its forms. [Wago Addons](#wago-addons) uses the same text.
 
-The description is for the next version after 0.0.1.
+The description is for version 0.0.1.
 
 ## Project
 

@@ -28,7 +28,7 @@ ns.CONTROLLER_BUTTONS = {
 	{ id = "l5", key = "CTRL-SHIFT-F6", name = "L5 (lower left back button)", default = "TRAVEL" },
 	{ id = "r4", key = "CTRL-SHIFT-F7", name = "R4 (upper right back button)", default = "TOGGLEWORLDMAP" },
 	{ id = "r5", key = "CTRL-SHIFT-F8", name = "R5 (lower right back button)", default = "OPENALLBAGS" },
-	{ id = "view", key = "CTRL-SHIFT-F4", name = "Hold View", default = "OPTIONS", isHold = true },
+	{ id = "view", key = "CTRL-SHIFT-F4", name = "View (hold)", default = "OPTIONS", isHold = true },
 }
 local TRAVEL_SPELLS = { 783, 2645 } -- Travel Form, Ghost Wolf
 local INTERACT_CVAR = "interactOnLeftClick"
