@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Steam Controller Companion
 ## Notes: Choose what the back buttons do in WoW Forever. Hold Menu to switch Steam and WoW from gamepad to mouse and keyboard or back again. Requires Steam and a 2026 Steam Controller.
 ## Author: andornaut

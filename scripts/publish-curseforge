@@ -13,9 +13,9 @@ forever=88568 # CurseForge's number for WoW Forever among the kinds of WoW
 toc=$(dirname -- "$0")/../SteamControllerCompanion/SteamControllerCompanion.toc
 : "${CURSEFORGE_PROJECT_ID:?}" "${CURSEFORGE_TOKEN:?}"
 
-# Interface 16001 is version 1.60.1.
-interface=$(sed -n 's/^## Interface: //p' "${toc}")
-game=${interface:0:1}.$((10#${interface:1:2})).$((10#${interface:3:2}))
+# Interface 16001 is version 1.60.1. The .toc file can list several, separated by commas.
+games=$(sed -n 's/^## Interface: //p' "${toc}" | jq -cR 'split(",") | map(tonumber
+    | "\(. / 10000 | floor).\(. / 100 % 100 | floor).\(. % 100)")')
 
 # The token stays out of the process list.
 request() {
@@ -23,16 +23,14 @@ request() {
 }
 
 versions=$(request "${site}/api/game/wow/versions")
-id=$(jq -er --arg name "${game}" --argjson type "${forever}" \
+ids=$(jq -ec --argjson names "${games}" --argjson type "${forever}" \
     'if type != "array" then error("Expected a list of versions from CurseForge") else . end
-    | map(select(.gameVersionTypeID == $type and .name == $name))[0]
-    | if . == null then "missing" else (.id // error("Missing CurseForge version ID")) end' <<< "${versions}")
-if [[ ${id} == missing ]]; then
-    printf 'CurseForge does not list WoW Forever %s.\n' "${game}" >&2
-    exit 1
-fi
-metadata=$(jq -n --arg name "$(basename -- "${archive}" .zip)" --argjson id "${id}" --rawfile changelog "${changelog}" \
-    '{displayName: $name, gameVersions: [$id], releaseType: "release", changelog: $changelog, changelogType: "markdown"}')
+    | map(select(.gameVersionTypeID == $type)) as $listed
+    | $names | map(. as $name | ($listed | map(select(.name == $name))[0])
+        | if . == null then error("CurseForge does not list WoW Forever \($name)")
+          else (.id // error("Missing CurseForge version ID")) end)' <<< "${versions}")
+metadata=$(jq -n --arg name "$(basename -- "${archive}" .zip)" --argjson ids "${ids}" --rawfile changelog "${changelog}" \
+    '{displayName: $name, gameVersions: $ids, releaseType: "release", changelog: $changelog, changelogType: "markdown"}')
 request --form-string "metadata=${metadata}" -F "file=@${archive}" \
     "${site}/api/projects/${CURSEFORGE_PROJECT_ID}/upload-file"
-printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${game}"
+printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${games}"

@@ -12,22 +12,18 @@ site=https://addons.wago.io/api
 toc=$(dirname -- "$0")/../SteamControllerCompanion/SteamControllerCompanion.toc
 : "${WAGO_PROJECT_ID:?}" "${WAGO_TOKEN:?}"
 
-# Interface 16001 is version 1.60.1.
-interface=$(sed -n 's/^## Interface: //p' "${toc}")
-game=${interface:0:1}.$((10#${interface:1:2})).$((10#${interface:3:2}))
+# Interface 16001 is version 1.60.1. The .toc file can list several, separated by commas.
+games=$(sed -n 's/^## Interface: //p' "${toc}" | jq -cR 'split(",") | map(tonumber
+    | "\(. / 10000 | floor).\(. / 100 % 100 | floor).\(. % 100)")')
 
 versions=$(curl -sS --fail-with-body "${site}/data/game")
-patch=$(jq -er --arg game "${game}" '
-    .patches.forever | if type == "array" then index($game) // "missing"
-    else error("Expected a list of WoW Forever patches from Wago") end
-' <<< "${versions}")
-if [[ ${patch} == missing ]]; then
-    printf 'Wago does not list WoW Forever %s.\n' "${game}" >&2
-    exit 1
-fi
-metadata=$(jq -n --arg label "$(basename -- "${archive}" .zip)" --arg game "${game}" --rawfile changelog "${changelog}" \
-    '{label: $label, supported_forever_patches: [$game], stability: "stable", changelog: $changelog}')
+jq -e --argjson games "${games}" '
+    .patches.forever | if type == "array" then $games - . else error("Expected a list of WoW Forever patches from Wago") end
+    | if . == [] then true else error("Wago does not list WoW Forever \(join(", "))") end
+' <<< "${versions}" > /dev/null
+metadata=$(jq -n --arg label "$(basename -- "${archive}" .zip)" --argjson games "${games}" --rawfile changelog "${changelog}" \
+    '{label: $label, supported_forever_patches: $games, stability: "stable", changelog: $changelog}')
 # The token stays out of the process list.
 curl -sS --fail-with-body -H @<(printf 'Authorization: Bearer %s\n' "${WAGO_TOKEN}") -H 'Accept: application/json' \
     --form-string "metadata=${metadata}" -F "file=@${archive}" "${site}/projects/${WAGO_PROJECT_ID}/version"
-printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${game}"
+printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${games}"
