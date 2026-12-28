@@ -73,13 +73,13 @@ This add-on is not affiliated with Blizzard Entertainment or Valve.
 
 Download the archive from the GitHub release, or run `make package` to build it.
 
-| Field        | Value                                                                      |
-| ------------ | -------------------------------------------------------------------------- |
-| File         | `SteamControllerCompanion-<version>.zip`                                   |
-| Display name | `SteamControllerCompanion-<version>`                                       |
-| Release type | Release                                                                    |
-| Game version | WoW Forever 1.60.1, which is `Interface` 16001 in the add-on's `.toc` file |
-| Changelog    | [Copy from below](#changelog), as Markdown                                 |
+| Field        | Value                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------ |
+| File         | `SteamControllerCompanion-<version>.zip`                                                         |
+| Display name | `SteamControllerCompanion-<version>`                                                             |
+| Release type | Release                                                                                          |
+| Game version | WoW Forever 1.60.1 and 1.60.2. The add-on's `.toc` file lists `Interface` 16001, which is 1.60.1 |
+| Changelog    | [Copy from below](#changelog), as Markdown                                                       |
 
 ### Changelog
 
