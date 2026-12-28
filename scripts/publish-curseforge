@@ -2,6 +2,10 @@
 # Uploads an archive to CurseForge: publish-curseforge ARCHIVE CHANGELOG
 # Needs CURSEFORGE_PROJECT_ID and CURSEFORGE_TOKEN in the environment.
 set -euo pipefail
+if (( $# != 2 )); then
+    printf 'Usage: %s ARCHIVE CHANGELOG\n' "$0" >&2
+    exit 2
+fi
 archive=$1
 changelog=$2
 site=https://wow.curseforge.com

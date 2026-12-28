@@ -95,7 +95,9 @@ local function AddControls(game, frames)
 		game.cvars.InputDeviceInterfaceStyle = style
 		game.login()
 	end
+end
 
+local function AddOptionControls(game, frames)
 	function game.option(name)
 		local found
 		for _, frame in ipairs(frames) do
@@ -280,6 +282,7 @@ function wow.new()
 	}
 	local frames = {}
 	AddControls(game, frames)
+	AddOptionControls(game, frames)
 	for _, globals in ipairs({ GetInterface(game, frames), GetBindings(game), GetOptions(game), GetTravel(game) }) do
 		for name, value in pairs(globals) do
 			_G[name] = value

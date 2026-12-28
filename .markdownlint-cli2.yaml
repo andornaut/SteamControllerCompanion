@@ -6,12 +6,7 @@ gitignore: true
 globs:
   - "**/*.md"
 
-# Cover nested dependencies and local agent files excluded by the global
-# gitignore, which this setting does not read. Trailing `**` excludes a tree.
-# If `.agents/skills` is tracked and re-included in `.gitignore`, replace
-# `.agents/**` with `.agents/*` and `.agents/!(skills)/**` to lint skills but
-# exclude other agent files. Entries are negated before micromatch, so a
-# leading `!` would re-include rather than exclude.
+# Exclude local agent files but keep the tracked skills under .agents/skills in scope.
 ignores:
   - "**/node_modules/**"
   - ".agents/*"

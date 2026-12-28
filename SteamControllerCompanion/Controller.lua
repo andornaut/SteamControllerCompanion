@@ -81,8 +81,8 @@ local function ShowNotice(text, isGamepad)
 	notice:Show()
 end
 
-local isSwitching, wantsGamepad
-local afterCombat -- True for gamepad, false for mouse and keyboard, nil if no switch is pending.
+-- True for gamepad, false for mouse and keyboard, nil if no switch is pending.
+local onRelease, afterCombat
 local quietUntil = 0
 
 local function SetMode(isGamepad)
@@ -109,7 +109,7 @@ local function SetAfterCombat(isGamepad)
 end
 
 local function CorrectMode(isGamepad)
-	if isGamepad == nil or isGamepad == ns.IsGamepadMode() or isSwitching or not listener:IsShown()
+	if isGamepad == nil or isGamepad == ns.IsGamepadMode() or onRelease ~= nil or not listener:IsShown()
 		or InCombatLockdown() or GetTime() < quietUntil then
 		return
 	end
@@ -134,29 +134,28 @@ local modeButton = CreateFrame("Button", "SteamControllerCompanionModeButton")
 modeButton:RegisterForClicks("AnyDown", "AnyUp")
 modeButton:SetScript("OnClick", function(_, mode, isDown)
 	local isGamepad = mode == "gamepad"
-	local isStarting = not isSwitching or isGamepad ~= wantsGamepad
+	local isStarting = isGamepad ~= onRelease
 	if isStarting and not isDown then
 		return
 	end
-	isSwitching = false
+	onRelease = nil
 	if isStarting then
 		notice:Hide()
-		wantsGamepad = isGamepad
 		SetAfterCombat(nil)
-		if wantsGamepad == ns.IsGamepadMode() then
+		if isGamepad == ns.IsGamepadMode() then
 			return
 		end
 	end
 	if InCombatLockdown() then
 		notice:Hide()
-		SetAfterCombat(wantsGamepad)
+		SetAfterCombat(isGamepad)
 		ns.Say("gamepad mode cannot change in combat. It changes the first time you press something after combat.")
 	elseif isStarting then
-		isSwitching = true
-		ShowNotice("Release Menu to switch to\n%s mode.\nWait for WoW to reload before you hold it again.", wantsGamepad)
+		onRelease = isGamepad
+		ShowNotice("Release Menu to switch to\n%s mode.\nWait for WoW to reload before you hold it again.", isGamepad)
 	else
 		notice:Hide()
-		SetMode(wantsGamepad)
+		SetMode(isGamepad)
 	end
 end)
 
@@ -191,20 +190,24 @@ local CLICKS = {
 	EDITBARS = "GamepadActionBarEditFrameEnterEditMode", -- WoW's own
 }
 
--- With "Interact on Left Click" off, WoW's own left click only selects, and also places ground spells. So the option is
--- off in gamepad mode. The mode changes only with a reload, so once per login is enough.
+-- In gamepad mode, turn off left-click interaction so WoW handles selection and ground targeting.
 local isLeftClickSet
 local function SetLeftClick()
 	isLeftClickSet = true
 	local db = SteamControllerCompanionDB
-	local isOn = C_CVar.GetCVar(INTERACT_CVAR) ~= "0"
+	local value = C_CVar.GetCVar(INTERACT_CVAR)
 	if ns.IsGamepadMode() then
-		if isOn then
+		if value ~= "0" then
 			db.restoresLeftClick = true
 			C_CVar.SetCVar(INTERACT_CVAR, "0")
 		end
-	elseif db.restoresLeftClick and not isOn then
-		C_CVar.SetCVar(INTERACT_CVAR, "1")
+	elseif db.restoresLeftClick == true then
+		if value == "0" then
+			C_CVar.SetCVar(INTERACT_CVAR, "1")
+		end
+		if C_CVar.GetCVar(INTERACT_CVAR) == "1" then
+			db.restoresLeftClick = nil
+		end
 	end
 end
 
@@ -223,7 +226,7 @@ function ns.ApplyController()
 	UpdateListener()
 	SetOverrideBindingClick(frame, true, GAMEPAD_KEY, modeButton:GetName(), "gamepad")
 	SetOverrideBindingClick(frame, true, MOUSE_KEY, modeButton:GetName(), "mouse")
-	-- For a player who turns the option on again in gamepad mode. Ground spells cannot be placed then.
+	-- If the player turns interaction back on, bind left click to selection only.
 	if ns.IsGamepadMode() and C_CVar.GetCVar(INTERACT_CVAR) ~= "0" then
 		SetOverrideBinding(frame, true, "BUTTON1", "TARGETMOUSEOVER")
 	end
@@ -239,6 +242,33 @@ function ns.ApplyController()
 	end
 end
 
+local function LoadAction(button, saved)
+	if saved == nil then
+		return button.default
+	end
+	for _, choice in ipairs(button.isHold and ns.HOLD_ACTIONS or ns.BUTTON_ACTIONS) do
+		if saved == choice[1] then
+			return saved
+		end
+	end
+	ns.Say("Unknown action for " .. button.name .. ". Using its default.")
+	return button.default
+end
+
+local function LoadSettings()
+	local db = SteamControllerCompanionDB
+	if type(db) ~= "table" then
+		if db ~= nil then
+			ns.Say("Could not read the saved settings. Using defaults.")
+		end
+		db = {}
+		SteamControllerCompanionDB = db
+	end
+	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
+		db[button.id] = LoadAction(button, db[button.id])
+	end
+end
+
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function(_, event, cvar)
 	if event == "CVAR_UPDATE" then
@@ -248,10 +278,9 @@ frame:SetScript("OnEvent", function(_, event, cvar)
 		if isLeftClickSet and not ns.IsGamepadMode() and C_CVar.GetCVar(INTERACT_CVAR) == "0" then
 			SteamControllerCompanionDB.restoresLeftClick = nil -- The player's own choice
 		end
-	end
-	if event == "GAME_PAD_DISCONNECTED" and isSwitching and #C_GamePad.GetAllDeviceIDs() == 0 then
+	elseif event == "GAME_PAD_DISCONNECTED" and onRelease ~= nil and #C_GamePad.GetAllDeviceIDs() == 0 then
 		-- A disconnected controller may never send the release that ends a Menu hold.
-		isSwitching = false
+		onRelease = nil
 		notice:Hide()
 	elseif event == "PLAYER_REGEN_DISABLED" then
 		if afterCombat ~= nil then
@@ -267,10 +296,7 @@ frame:SetScript("OnEvent", function(_, event, cvar)
 		end
 	elseif event == "PLAYER_LOGIN" then
 		quietUntil = GetTime() + QUIET_SECONDS
-		SteamControllerCompanionDB = SteamControllerCompanionDB or {}
-		for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
-			SteamControllerCompanionDB[button.id] = SteamControllerCompanionDB[button.id] or button.default
-		end
+		LoadSettings()
 		for _, name in ipairs({
 			"PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "SPELLS_CHANGED", "NEW_MOUNT_ADDED", "PLAYER_LEVEL_UP",
 			"MOUNT_JOURNAL_USABILITY_CHANGED", "PLAYER_MOUNT_DISPLAY_CHANGED", "PLAYER_ENTERING_WORLD",

@@ -9,7 +9,6 @@ local RESET_TEXT, CONFIRM_TEXT = "Reset to defaults", "Press again to reset"
 
 local page = CreateFrame("Frame")
 page:Hide() -- WoW shows it. A frame that is already shown would miss OnShow the first time.
-ns.page = page
 local scroll = CreateFrame("ScrollFrame", nil, page, "ScrollFrameTemplate")
 scroll:SetPoint("TOPLEFT", 0, -4)
 scroll:SetPoint("BOTTOMRIGHT", -22, 4)
@@ -79,7 +78,7 @@ local function OpenList(dropdown)
 		return
 	end
 	if ns.IsGamepadMode() and InCombatLockdown() then
-		ns.Say("the options cannot change in combat. Try again when it ends.")
+		ns.Say("you can open this list after combat.")
 		return
 	end
 	list.dropdown = dropdown
@@ -241,8 +240,7 @@ end
 page.OnDefault = ResetAll
 
 local isAnchored = false
-page:SetScript("OnShow", function()
-	ns.RefreshGamepadStatus()
+local function UpdateNavigation()
 	if not CanMoveCursor() then
 		return
 	end
@@ -257,7 +255,18 @@ page:SetScript("OnShow", function()
 	end
 	-- WoW looked for buttons before it put this page in its window.
 	SmartNavigation:UpdateParent(page)
-end)
+end
+
+function ns.RegisterPage(name, refresh)
+	page:SetScript("OnShow", function()
+		refresh()
+		UpdateNavigation()
+	end)
+	local category = Settings.RegisterCanvasLayoutCategory(page, name)
+	Settings.RegisterAddOnCategory(category)
+	return category
+end
+
 page:SetScript("OnHide", function() list:Hide() end)
 
 -- On entering the page, WoW selects a row of its own that is hidden.

@@ -47,21 +47,23 @@ The add-on's layout is based on Steam's Desktop Layout. It has the same two mode
 
 In desktop mode, you get Steam's usual controls. Hold <kbd>Menu</kbd> to switch both Steam and WoW back to gamepad mode.
 
-Travel asks WoW to summon a random favorite mount. Press it again to dismount. If you can't mount where you are, Travel tries Travel Form or Ghost Wolf if you know the spell.
+Travel asks WoW to summon a random favorite mount. Press it again to dismount. If you can't mount where you are, Travel tries Travel Form or Ghost Wolf. Without a usable mount or a known travel spell, the button does nothing.
 
 ### Switching modes
 
 Hold <kbd>Menu</kbd> until you see the new mode on screen, then let go. This turns WoW's Gamepad (Alpha) mode on or off. WoW takes a few seconds to reload its interface each time. Wait for it before you hold <kbd>Menu</kbd> again, or WoW misses the second switch. If Steam and WoW end up in different modes, hold <kbd>Menu</kbd> once more.
 
-WoW can't switch modes in combat. If you hold <kbd>Menu</kbd> during a fight, WoW switches the next time you press something after combat.
+WoW can't switch modes in combat. If you hold <kbd>Menu</kbd> during a fight, wait for the notice after combat. Click or press a key such as <kbd>Space</kbd> to finish the switch.
 
-If Steam starts in gamepad mode but WoW still expects a mouse and keyboard, press any gamepad button to switch WoW to gamepad mode.
+If Steam starts in gamepad mode but WoW still expects a mouse and keyboard, wait two seconds after login or reload, then press a gamepad button to switch WoW to gamepad mode.
 
 ### Clicks
 
-In gamepad mode, tap either pad once to select a target. Tap twice to interact. Windows and buttons still respond to clicks as usual.
+In gamepad mode, tap or press either pad once to select a target. Tap or press twice within 250 ms to interact. Windows and buttons still respond to clicks as usual.
 
-While WoW is in gamepad mode, the add-on turns off WoW's "Interact on Left Click" option. WoW's own left click then only selects, and it also places ground spells and turns the camera when you drag. The add-on turns the option back on when you switch to mouse and keyboard mode, unless you had it off yourself. If you remove the add-on while in gamepad mode, turn the option back on in WoW.
+In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option. Leave it off so WoW handles left clicks for ground spells and camera drags.
+
+The add-on restores your previous setting when you switch to mouse and keyboard mode. If you used the option before, turn it back on manually after removing the add-on in gamepad mode.
 
 Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-on can't change them.
 
@@ -75,9 +77,13 @@ Outside combat, type `/scc` or choose Steam Controller Companion from WoW's add-
 | Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
 | Reset to defaults                                             | Press it twice to reset every option                                                                                                |
 
+Choose **None** to make a back button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
+
 ### Check your controller
 
-Open `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button, then reopen the options if needed. The last back button shows which shortcut reached WoW. A keyboard can send the same shortcut. This display ignores Alt because WoW sometimes reports it even when you release it.
+Type `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button and check **Last back button key**. The add-on records the shortcut even when the options are closed.
+
+The display works in both modes. It also recognizes the same shortcuts from a keyboard and ignores an extra <kbd>Alt</kbd> if WoW reports one.
 
 If you reconnect the controller or wake your computer, check that WoW sees the gamepad again. If Steam is in gamepad mode, press a gamepad button to get WoW back into that mode.
 

@@ -2,6 +2,10 @@
 # Uploads an archive to Wago Addons: publish-wago ARCHIVE CHANGELOG
 # Needs WAGO_PROJECT_ID and WAGO_TOKEN in the environment.
 set -euo pipefail
+if (( $# != 2 )); then
+    printf 'Usage: %s ARCHIVE CHANGELOG\n' "$0" >&2
+    exit 2
+fi
 archive=$1
 changelog=$2
 site=https://addons.wago.io/api

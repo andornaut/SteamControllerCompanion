@@ -6,7 +6,7 @@ local function GamepadStatus()
 	return #C_GamePad.GetAllDeviceIDs() > 0 and "WoW detects a gamepad." or "WoW detects no gamepad."
 end
 
-function ns.RefreshGamepadStatus()
+local function RefreshGamepadStatus()
 	gamepadStatus:SetText(GamepadStatus())
 end
 
@@ -47,18 +47,17 @@ local function AddOptions()
 
 	ns.AddHeading("Setup")
 	AddDiagnostics()
-	ns.AddText("The buttons only work with the \"World of Warcraft Forever - Steam Controller Companion\" layout in "
-		.. "Steam. To set it up:\n\n"
+	ns.AddText("Use the \"World of Warcraft Forever - Steam Controller Companion\" layout in Steam.\n\n"
 		.. "1. Copy the file in this add-on's SteamLayout folder into Steam's controller_base/templates folder\n"
 		.. "2. Restart Steam\n"
 		.. "3. Add Battle.net to Steam as a non-Steam game\n"
-		.. "4. Choose the layout for that game, then use it to start WoW\n\n"
-		.. "Full instructions:\ngithub.com/andornaut/SteamControllerCompanion")
+		.. "4. Choose the layout in the game's controller settings\n"
+		.. "5. Launch Battle.net from Steam and start WoW\n\n"
+		.. "Full setup guide\ngithub.com/andornaut/SteamControllerCompanion")
 
 	ns.AddResetButton("Resets every option on this page for all your characters.")
 
-	category = Settings.RegisterCanvasLayoutCategory(ns.page, "Steam Controller Companion")
-	Settings.RegisterAddOnCategory(category)
+	category = ns.RegisterPage("Steam Controller Companion", RefreshGamepadStatus)
 end
 
 function ns.OpenOptions()
@@ -73,7 +72,7 @@ local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function(self, event)
 	if event ~= "PLAYER_LOGIN" then
-		ns.RefreshGamepadStatus()
+		RefreshGamepadStatus()
 		return
 	end
 	AddOptions()

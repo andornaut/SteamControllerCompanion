@@ -16,6 +16,26 @@ function tests.the_layouts_keys_work_without_any_setup()
 	end
 end
 
+function tests.unreadable_saved_settings_warn_and_restore_defaults()
+	local game = wow.new()
+	SteamControllerCompanionDB = "invalid"
+	game.login()
+	assert(#game.printed == 1 and game.printed[1]:find("saved settings"))
+	assert(game.bindings["CTRL-SHIFT-F5"] == "TOGGLEAUTORUN")
+	assert(game.option("R4 (upper right back button)").text == "Map")
+end
+
+function tests.only_invalid_saved_actions_revert_to_their_button_defaults()
+	local game = wow.new()
+	SteamControllerCompanionDB = { l4 = "UNKNOWN", l5 = "EDITBARS", r4 = "OPENALLBAGS", view = "TRAVEL" }
+	game.login()
+	assert(#game.printed == 3)
+	assert(game.bindings["CTRL-SHIFT-F5"] == "TOGGLEAUTORUN")
+	assert(game.option("L5 (lower left back button)").text == "Travel (mount or form)")
+	assert(game.bindings["CTRL-SHIFT-F7"] == "OPENALLBAGS")
+	assert(game.bindings["CTRL-SHIFT-F4"] == "CLICK GamepadActionBarEditFrameEnterEditMode")
+end
+
 function tests.travel_prefers_a_usable_mount_then_a_spell()
 	local game = wow.new()
 	game.mounts = { 5 }
@@ -284,7 +304,6 @@ function tests.presses_are_heard_only_in_mouse_mode()
 	assert(StartIn(MOUSE).listener:IsShown())
 end
 
--- WoW's own left click then only selects, and places ground spells.
 function tests.interact_on_left_click_is_off_only_in_gamepad_mode()
 	local game = StartIn(GAMEPAD)
 	assert(game.cvars.interactOnLeftClick == "0")
@@ -308,6 +327,16 @@ function tests.a_player_who_keeps_interact_on_left_click_off_never_gets_it_back(
 	game.cvars.interactOnLeftClick = "0"
 	game.fire("CVAR_UPDATE", "interactOnLeftClick")
 	game.reload(GAMEPAD)
+	game.reload(MOUSE)
+	assert(game.cvars.interactOnLeftClick == "0")
+end
+
+function tests.restoring_left_click_once_respects_a_later_change_while_the_addon_is_disabled()
+	local game = StartIn(GAMEPAD)
+	game.reload(MOUSE)
+	assert(game.cvars.interactOnLeftClick == "1")
+	-- The add-on misses CVAR_UPDATE while disabled.
+	game.cvars.interactOnLeftClick = "0"
 	game.reload(MOUSE)
 	assert(game.cvars.interactOnLeftClick == "0")
 end

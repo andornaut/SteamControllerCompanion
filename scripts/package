@@ -3,6 +3,10 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 version=$(sed -n 's/^## Version: //p' SteamControllerCompanion/SteamControllerCompanion.toc)
+if [[ ! ${version} =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    printf 'Expected one MAJOR.MINOR.PATCH version in SteamControllerCompanion.toc.\n' >&2
+    exit 1
+fi
 archive=SteamControllerCompanion-${version}.zip
 mkdir -p dist
 stage=$(mktemp -d dist/.package.XXXXXXXX)
