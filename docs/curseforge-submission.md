@@ -1,8 +1,6 @@
 # CurseForge submission
 
-Create the project on [CurseForge](https://authors.curseforge.com) and fill in the form from top to bottom with the values below. For Wago Addons, see the [Wago submission guide](./wago-submission.md).
-
-Nothing has been released yet, so everything here describes the first release, 0.0.1.
+These are the values of [the project on CurseForge](https://authors.curseforge.com/#/projects/1911970), in the order of its forms. For Wago Addons, see the [Wago submission guide](./wago-submission.md).
 
 ## Project details
 
