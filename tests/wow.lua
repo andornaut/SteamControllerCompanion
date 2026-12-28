@@ -1,14 +1,13 @@
 -- A stand-in for the parts of WoW's API that the add-on uses. new() returns a fresh game.
 local function noop() end
 
--- An object that accepts any method call. WoW's methods start with a capital, unlike the add-on's own fields.
+-- Stub missing methods only for capitalized names so unset add-on fields still return nil.
 local function Widget()
 	local widget = { regions = {} }
 	function widget.SetScript(self, name, handler) rawset(self, name, handler) end
 	function widget.CreateTexture() return Widget() end
 	function widget.CreateFontString()
 		local text = Widget()
-		function text.SetText(self, value) rawset(self, "text", value) end
 		function text.GetStringHeight() return 12 end
 		table.insert(widget.regions, text)
 		return text
@@ -32,7 +31,6 @@ local function Widget()
 	return setmetatable(widget, { __index = function(_, name) return name:find("^%u") and noop or nil end })
 end
 
--- Adds what a test does to the game: events and options.
 local function AddControls(game, frames)
 	function game.fire(event, ...)
 		for _, frame in ipairs(frames) do
@@ -42,7 +40,6 @@ local function AddControls(game, frames)
 		end
 	end
 
-	-- Whether any frame has a text that contains this one.
 	function game.hasText(part, isShown)
 		for _, widget in ipairs(isShown and game.shownFrames() or frames) do
 			for _, region in ipairs(widget.regions) do
@@ -75,10 +72,8 @@ local function AddControls(game, frames)
 		end
 		game.fire("PLAYER_LOGIN")
 		game.fire("PLAYER_ENTERING_WORLD")
-		return ns
 	end
 
-	-- Finds an option by its name.
 	function game.option(name)
 		local found
 		for _, frame in ipairs(frames) do
@@ -91,7 +86,6 @@ local function AddControls(game, frames)
 		return assert(found, "no option is named " .. name)
 	end
 
-	-- Every option with a list of choices.
 	function game.dropdowns()
 		local dropdowns = {}
 		for _, frame in ipairs(frames) do
@@ -238,7 +232,7 @@ local function GetTravel(game)
 			GetMountIDs = function() return game.mounts end,
 			GetMountInfoByID = function() return nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, true end,
 			GetMountUsabilityByID = function() return game.level >= 40 end,
-			SummonByID = function() game.mounted = true end,
+			SummonByID = function(id) game.summonedID = id end,
 		},
 	}
 end

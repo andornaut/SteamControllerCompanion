@@ -31,14 +31,12 @@ ns.CONTROLLER_BUTTONS = {
 }
 local TRAVEL_SPELLS = { 783, 2645 } -- Travel Form, Ghost Wolf
 local MODE_CVAR = "InputDeviceInterfaceStyle"
--- After a change of mode or a login, how long presses do not change the mode again. The last events from before the
--- change can still arrive.
+-- Delay automatic corrections after login or a mode switch to ignore leftover input.
 local QUIET_SECONDS = 2
 
 local frame = CreateFrame("Frame")
 local pending
 
--- Every chat message goes through this, so that all name the add-on.
 function ns.Say(text)
 	print("Steam Controller Companion: " .. text)
 end
@@ -78,8 +76,8 @@ local function ShowNotice(text, isGamepad)
 	notice:Show()
 end
 
-local isSwitching, wantsGamepad -- From the press that shows the notice to the one that switches
-local afterCombat -- The mode to change to after combat: true for gamepad, false for mouse and keyboard, nil for neither
+local isSwitching, wantsGamepad
+local afterCombat -- True for gamepad, false for mouse and keyboard, nil if no switch is pending.
 local quietUntil = 0
 
 local function SetMode(isGamepad)
@@ -113,7 +111,7 @@ local function CorrectMode(isGamepad)
 	SetMode(isGamepad)
 end
 
--- Holding Menu presses these itself, and its own key decides the mode.
+-- Ignore the keys Steam sends for Menu so a pending switch cannot override the new request.
 local LAYOUT_KEYS = { LCTRL = true, LSHIFT = true, F9 = true, F10 = true }
 listener:SetScript("OnKeyDown", function(_, key)
 	if not LAYOUT_KEYS[key] then
@@ -124,10 +122,8 @@ listener:SetScript("OnEvent", function() CorrectMode(afterCombat) end)
 -- Steam sends gamepad buttons only in its gamepad mode.
 listener:SetScript("OnGamePadButtonDown", function() CorrectMode(true) end)
 
--- Switches between Gamepad (Alpha) mode and the mouse and keyboard, as the checkbox in WoW's options does, unless WoW
--- already has the mode that the key asks for. WoW then reloads its interface before it can draw anything, and ignores a
--- change that a timer makes. So the first key press shows a notice, and its release or a second press switches,
--- whichever comes first. In combat WoW refuses, so the first press after it switches.
+-- WoW reloads immediately on a mode change and ignores changes from timers.
+-- Show the notice on press and switch on release or the next press.
 local modeButton = CreateFrame("Button", "SteamControllerCompanionModeButton")
 modeButton:RegisterForClicks("AnyDown", "AnyUp")
 modeButton:SetScript("OnClick", function(_, mode, isDown)
@@ -150,7 +146,7 @@ modeButton:SetScript("OnClick", function(_, mode, isDown)
 		ns.Say("gamepad mode cannot change in combat. It changes the first time you press something after combat.")
 	elseif isStarting then
 		isSwitching = true
-		ShowNotice("Switching to %s mode.\nPlease wait...", wantsGamepad)
+		ShowNotice("Release Menu to switch to\n%s mode.", wantsGamepad)
 	else
 		notice:Hide()
 		SetMode(wantsGamepad)
@@ -167,7 +163,6 @@ local function HasMount()
 	return false
 end
 
--- Binds the best way to travel that the character has now, or nothing.
 local function BindTravel(key)
 	if HasMount() then
 		SetOverrideBindingClick(frame, true, key, mountButton:GetName())
@@ -224,11 +219,14 @@ frame:SetScript("OnEvent", function(_, event)
 			notice:Hide() -- It comes back after this fight
 		end
 		return
-	end
-	if event == "PLAYER_REGEN_ENABLED" and afterCombat ~= nil then
-		ShowNotice("Switching to %s mode\nwhen you press something.", afterCombat)
-	end
-	if event == "PLAYER_LOGIN" then
+	elseif event == "PLAYER_REGEN_ENABLED" then
+		if afterCombat ~= nil then
+			ShowNotice("Switching to %s mode\nwhen you press something.", afterCombat)
+		end
+		if not pending then
+			return
+		end
+	elseif event == "PLAYER_LOGIN" then
 		quietUntil = GetTime() + QUIET_SECONDS
 		SteamControllerCompanionDB = SteamControllerCompanionDB or {}
 		for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
@@ -239,8 +237,6 @@ frame:SetScript("OnEvent", function(_, event)
 		}) do
 			frame:RegisterEvent(name)
 		end
-	elseif event == "PLAYER_REGEN_ENABLED" and not pending then
-		return
 	end
 	ns.ApplyController()
 end)

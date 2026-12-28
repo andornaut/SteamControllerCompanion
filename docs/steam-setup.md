@@ -16,4 +16,4 @@ Do this again when an update changes the layout.
 2. Open the game's controller settings and choose the "World of Warcraft Forever - Steam Controller Companion" template. Leave Steam's Desktop Layout as it is
 3. Launch the game from Steam. If WoW doesn't open, click Play in Battle.net
 
-Press <kbd>R4</kbd> in WoW. If the map doesn't open, choose the template again.
+In WoW, press <kbd>R4</kbd>. It opens the map by default. If nothing happens, type `/scc` to check what <kbd>R4</kbd> does. If it is set to Map, check that the template is active for the Battle.net shortcut.

@@ -29,18 +29,18 @@ function tests.travel_prefers_a_usable_mount_then_a_spell()
 	game.fire("PLAYER_LEVEL_UP")
 	assert(game.bindings["CTRL-SHIFT-F6"] == "CLICK SteamControllerCompanionMountButton")
 	game.SteamControllerCompanionMountButton.OnClick()
-	assert(game.mounted)
+	assert(game.summonedID == 0, "expected a random favorite mount")
 end
 
 function tests.a_button_switches_gamepad_mode_except_in_combat()
 	local game = wow.new()
 	game.login()
-	assert(game.bindings["CTRL-SHIFT-F9"] == "CLICK SteamControllerCompanionModeButton:mouse")
 	local function Click(isDown)
 		game.SteamControllerCompanionModeButton.OnClick(nil, "mouse", isDown)
 		return game.cvars.InputDeviceInterfaceStyle
 	end
 	assert(Click(true) == "1", "WoW reloads before the notice can show")
+	assert(game.isVisible("Release Menu"))
 	assert(Click(false) == "0", "the release does not switch")
 	game.cvars.InputDeviceInterfaceStyle = "1"
 	Click(true)
@@ -69,7 +69,7 @@ end
 
 local GAMEPAD, MOUSE = "1", "0"
 
--- A game in one of WoW's modes, some time after the login.
+-- Advance past the login delay for automatic mode corrections.
 local function StartIn(style)
 	local game = wow.new()
 	game.cvars.InputDeviceInterfaceStyle = style
@@ -123,6 +123,7 @@ function tests.the_first_press_after_combat_makes_the_change_that_combat_refused
 		EndCombat(game)
 		assert(game.hasText("Switching to mouse and keyboard mode"), "no notice before the change")
 		press(game)
+		AssertMode(game, MOUSE, 1, name .. " on the first press")
 		press(game)
 		AssertMode(game, MOUSE, 1, name)
 	end
@@ -159,7 +160,7 @@ function tests.the_keys_of_the_layout_do_not_make_the_waiting_change()
 	game.inCombat = true
 	HoldMenu(game, "mouse")
 	EndCombat(game)
-	for _, key in ipairs({ "LCTRL", "LSHIFT", "F10" }) do
+	for _, key in ipairs({ "LCTRL", "LSHIFT", "F9", "F10" }) do
 		Hear(game, "OnKeyDown", key)
 	end
 	HoldMenu(game, "gamepad")
@@ -193,7 +194,7 @@ end
 function tests.gamepad_buttons_left_over_from_a_change_to_the_mouse_do_not_undo_it()
 	local game = StartIn(GAMEPAD)
 	HoldMenu(game, "mouse")
-	game.fire("SPELLS_CHANGED") -- The listener is on, as it is without a reload
+	game.fire("SPELLS_CHANGED") -- Refresh the listener before simulating the reload.
 	Hear(game, "OnGamePadButtonDown", "PADFORWARD")
 	AssertMode(game, MOUSE, 1, "before the reload")
 	game.fire("PLAYER_LOGIN")

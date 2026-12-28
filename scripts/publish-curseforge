@@ -19,9 +19,11 @@ request() {
 }
 
 versions=$(request "${site}/api/game/wow/versions")
-id=$(jq -r --arg name "${game}" --argjson type "${forever}" \
-    'map(select(.gameVersionTypeID == $type and .name == $name))[0].id // empty' <<< "${versions}")
-if [[ -z ${id} ]]; then
+id=$(jq -er --arg name "${game}" --argjson type "${forever}" \
+    'if type != "array" then error("Expected a list of versions from CurseForge") else . end
+    | map(select(.gameVersionTypeID == $type and .name == $name))[0]
+    | if . == null then "missing" else (.id // error("Missing CurseForge version ID")) end' <<< "${versions}")
+if [[ ${id} == missing ]]; then
     printf 'CurseForge does not list WoW Forever %s.\n' "${game}" >&2
     exit 1
 fi

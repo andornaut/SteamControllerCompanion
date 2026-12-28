@@ -13,7 +13,11 @@ interface=$(sed -n 's/^## Interface: //p' "${toc}")
 game=${interface:0:1}.$((10#${interface:1:2})).$((10#${interface:3:2}))
 
 versions=$(curl -sS --fail-with-body "${site}/data/game")
-if ! jq -e --arg game "${game}" '.patches.forever | index($game) != null' <<< "${versions}" > /dev/null; then
+patch=$(jq -er --arg game "${game}" '
+    .patches.forever | if type == "array" then index($game) // "missing"
+    else error("Expected a list of WoW Forever patches from Wago") end
+' <<< "${versions}")
+if [[ ${patch} == missing ]]; then
     printf 'Wago does not list WoW Forever %s.\n' "${game}" >&2
     exit 1
 fi

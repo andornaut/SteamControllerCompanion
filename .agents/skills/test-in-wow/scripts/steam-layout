@@ -6,9 +6,14 @@ steam=${HOME}/.var/app/${app}/.local/share/Steam
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../../.." && pwd)
 layout=controller_neptune_steam_controller_companion.vdf
 
-if pgrep -af 'SteamLaunch AppId' | grep -v pgrep; then
+if pgrep -f 'SteamLaunch AppId' >/dev/null; then
     printf 'A Steam game is running. Not restarting Steam.\n' >&2
     exit 1
+else
+    case $? in
+        1) ;;
+        *) printf 'Could not check for running Steam games. Not restarting Steam.\n' >&2; exit 1 ;;
+    esac
 fi
 install -m 0644 -- "${root}/SteamControllerCompanion/SteamLayout/${layout}" "${steam}/controller_base/templates/${layout}"
 uid=$(id -u)
@@ -24,8 +29,12 @@ log=${steam}/logs/controller_ui.txt
 lines=$(wc -l < "${log}")
 systemd-run --user --quiet --collect flatpak run "${app}" -silent
 for _ in {1..40}; do
-    if grep -q 'Loaded Config' < <(tail -n "+$((lines + 1))" "${log}"); then break; fi
     sleep 1
+    entries=$(tail -n "+$((lines + 1))" "${log}")
+    if [[ ${entries} == *'Loaded Config'* ]]; then break; fi
 done
-# Look here for layout errors and for the controller connecting.
-tail -n "+$((lines + 1))" "${log}" | grep -E 'onnected|Loaded Config|rror|ailed' | sort -u | tail -8 || true
+awk '/onnected|Loaded Config|rror|ailed/' <<< "${entries}" | sort -u | tail -8
+if [[ ${entries} != *'Loaded Config'* ]]; then
+    printf 'Steam did not report loading a configuration within 40 seconds. Check %s.\n' "${log}" >&2
+    exit 1
+fi

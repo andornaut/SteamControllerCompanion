@@ -49,7 +49,7 @@ The add-on's layout is based on Steam's Desktop Layout. It has the same two mode
 
 In desktop mode, you get Steam's usual controls. Hold <kbd>Menu</kbd> to switch both Steam and WoW back to gamepad mode.
 
-Travel calls a random favorite mount if you have one you can ride. Otherwise, it uses Travel Form or Ghost Wolf if you know either spell. If none of these are available, Travel does nothing.
+If you own a mount you can ride, Travel asks WoW to summon a random favorite. Press Travel again to dismount. Without a usable mount, Travel casts Travel Form or Ghost Wolf. If you know neither spell, it does nothing.
 
 ### Switching modes
 
@@ -67,7 +67,7 @@ Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-o
 
 ## Configuration
 
-Type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your settings apply to all your characters.
+Outside combat, type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your settings apply to all your characters.
 
 | Option                                                        | Choices                                                                                     |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -91,13 +91,13 @@ The add-on overrides your bindings for the keys it uses. To get your bindings ba
 
 ## Developing
 
-You'll need Docker and GNU Make.
+You'll need Docker and GNU Make. Packaging also requires `zip` and `sha256sum`.
 
 ```bash
 make check    # tests and lint, in containers
 make test     # Lua tests
 make lint     # luacheck, Prettier, markdownlint and shellcheck
-make package  # build dist/SteamControllerCompanion-<version>.zip (requires zip)
+make package  # build dist/SteamControllerCompanion-<version>.zip and its SHA-256 checksum
 ```
 
 `npm install` adds a commit hook that formats the staged files with Prettier.

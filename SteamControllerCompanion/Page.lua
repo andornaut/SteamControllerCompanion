@@ -114,7 +114,6 @@ local function ShowTooltip(control)
 	GameTooltip:Show()
 end
 
--- Puts a control in the next row.
 local function AddControl(control, title, tooltip)
 	control:SetPoint("LEFT", content, "TOPLEFT", CONTROL_X, -height - ROW_HEIGHT / 2)
 	control.title, control.tooltip = title, tooltip
@@ -132,7 +131,6 @@ function ns.AddHeading(text)
 	height = height + HEADING_HEIGHT
 end
 
--- A paragraph below a heading.
 function ns.AddText(text)
 	local paragraph = content:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	paragraph:SetPoint("TOPLEFT", LABEL_X, -height)
@@ -204,8 +202,7 @@ local function ResetAll()
 	end
 end
 
--- Below a line, because it belongs to no section. The first press asks for a second one, because WoW's own
--- confirmation switches the gamepad bindings.
+-- Ask for a second press because WoW's confirmation dialog switches gamepad bindings.
 function ns.AddResetButton(tooltip)
 	local line = content:CreateTexture(nil, "ARTWORK")
 	line:SetAtlas("Options_HorizontalDivider", true)
