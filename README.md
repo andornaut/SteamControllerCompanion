@@ -3,33 +3,33 @@
 [![Test](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
-Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the back buttons of the 2026 Steam Controller do. It also switches WoW between gamepad and mouse mode together with Steam.
+Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft Forever. It also keeps WoW's controls in sync when you switch modes in Steam.
 
-You need the 2026 Steam Controller and Steam. The add-on does nothing useful without them.
+You'll need Steam and a 2026 Steam Controller.
 
 ## Features
 
-- Opens your map or bags, mounts up and more from the four back buttons
-- Uses the right pad as a mouse and the left pad to zoom. Tap either pad once to select and twice to use
-- Switches Steam and WoW between the gamepad and the mouse and keyboard when you hold <kbd>Menu</kbd>
-- Opens WoW's gamepad bar editor when you hold <kbd>View</kbd>
+- Use the back buttons to open your map, check your bags, mount up or start running
+- Use the right pad to move the pointer and the left pad to zoom. Tap either pad once to select something or twice to use it
+- Hold <kbd>Menu</kbd> to switch between gamepad mode and mouse and keyboard controls in both Steam and WoW
+- Hold <kbd>View</kbd> to open WoW's gamepad bar editor
 
-[Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) is a separate add-on that goes well with this one. It fills WoW's gamepad bars for you.
+[Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) fills WoW's gamepad bars for you. You can use either add-on on its own or both together.
 
 ## Getting started
 
-Copy the [`SteamControllerCompanion`](./SteamControllerCompanion) folder into WoW's `AddOns` folder:
+Copy the [`SteamControllerCompanion`](./SteamControllerCompanion) folder into WoW's `AddOns` folder.
 
 ```bash
 git clone https://github.com/andornaut/SteamControllerCompanion.git
 cp -r SteamControllerCompanion/SteamControllerCompanion "/path/to/World of Warcraft/_forever_/Interface/AddOns/"
 ```
 
-Then follow the [setup guide](./docs/steam-setup.md) to add WoW and the layout to Steam. The add-on can't check that you're using the layout.
+Follow the [setup guide](./docs/steam-setup.md) to add WoW and the controller layout to Steam. The add-on can't tell which layout you've selected.
 
 ## Controls
 
-The layout is Steam's own desktop layout with a few changes. It has the same gamepad and desktop modes, but starts in gamepad mode. These are the controls in gamepad mode:
+The add-on's layout is based on Steam's Desktop Layout. It has the same two modes but starts in gamepad mode. Here are the default controls in gamepad mode.
 
 | Control                                    | Action                                                   |
 | ------------------------------------------ | -------------------------------------------------------- |
@@ -47,25 +47,27 @@ The layout is Steam's own desktop layout with a few changes. It has the same gam
 | Hold <kbd>Menu</kbd>                       | Switch to desktop mode and WoW's mouse and keyboard mode |
 | All others, and a short press of those two | WoW's usual controls                                     |
 
-In desktop mode, all controls are Steam's own, and holding <kbd>Menu</kbd> switches back to gamepad mode in both Steam and WoW.
+In desktop mode, you get Steam's usual controls. Hold <kbd>Menu</kbd> to switch both Steam and WoW back to gamepad mode.
 
-Travel picks a random favorite mount if you can ride one. Otherwise, it uses Travel Form or Ghost Wolf. If you have none of these, it does nothing.
+Travel calls a random favorite mount if you have one you can ride. Otherwise, it uses Travel Form or Ghost Wolf if you know either spell. If none of these are available, Travel does nothing.
 
 ### Switching modes
 
-Holding <kbd>Menu</kbd> also turns WoW's Gamepad (Alpha) mode on or off. When a notice names the new mode, you can let go of the button. WoW reloads its interface each time, which takes a few seconds.
+Hold <kbd>Menu</kbd> until you see the new mode on screen, then let go. This turns WoW's Gamepad (Alpha) mode on or off. WoW takes a few seconds to reload its interface each time.
 
-WoW can't change its mode in combat. The add-on then changes it the first time you press something after combat. If WoW is in mouse and keyboard mode while Steam is in gamepad mode, such as after you start WoW, press any gamepad button to turn gamepad mode on.
+WoW can't switch modes in combat. If you hold <kbd>Menu</kbd> during a fight, WoW switches the next time you press something after combat.
+
+If Steam starts in gamepad mode but WoW still expects a mouse and keyboard, press any gamepad button to switch WoW to gamepad mode.
 
 ### Clicks
 
-In gamepad mode, a left click in the game world only selects, even if WoW's "Interact on Left Click" is on. Only dragging with the right mouse button turns the camera. Clicks work as usual on windows and buttons.
+In gamepad mode, a left click in the world only selects your target, even if "Interact on Left Click" is on. To turn the camera, hold down the right mouse button and drag. Windows and buttons still respond to clicks as usual.
 
-Set the pad controls, haptics, sensitivity and tap timing in Steam. An add-on can't change them.
+Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-on can't change them.
 
 ## Configuration
 
-Enter `/scc`, or open the add-on from WoW's add-on menu. The options apply to all your characters.
+Type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your settings apply to all your characters.
 
 | Option                                                        | Choices                                                                                     |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -83,11 +85,11 @@ Enter `/scc`, or open the add-on from WoW's add-on menu. The options apply to al
 | Hold <kbd>Menu</kbd> in desktop mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd>                                                  |
 | Hold <kbd>View</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F12</kbd>                                                  |
 
-The add-on uses these keys instead of anything you bound to them. To get your own back, turn the add-on off in WoW's add-on list.
+The add-on overrides your bindings for the keys it uses. To get your bindings back, disable Steam Controller Companion in WoW's add-on list.
 
 ## Developing
 
-Requires Docker and GNU Make.
+You'll need Docker and GNU Make.
 
 ```bash
 make check    # tests and lint, in containers
@@ -98,11 +100,11 @@ make package  # build dist/SteamControllerCompanion-<version>.zip (requires zip)
 
 `npm install` adds a commit hook that formats the staged files with Prettier.
 
-The [tests](./tests) run the add-on against a [stand-in for WoW's API](./tests/wow.lua). [`scripts/compare-layout`](./scripts/compare-layout) prints how the Steam layout differs from Steam's own desktop layout on your computer.
+The [tests](./tests) use a [stand-in for WoW's API](./tests/wow.lua). Run [`scripts/compare-layout`](./scripts/compare-layout) to compare the add-on's layout to the Desktop Layout on your computer.
 
-After changing or adding Lua files in the AddOns folder, enter `/reload` in WoW. Restart WoW after adding a new image.
+After you add or edit Lua files in the `AddOns` folder, type `/reload` in WoW. Restart WoW to pick up new images.
 
-The icon is drawn in [`media/icon.svg`](./media/icon.svg). WoW reads a 64 x 64 TGA version. When WoW shrinks a larger image, it skips pixels, which makes the icon look noisy in the add-on list:
+Edit the icon in [`media/icon.svg`](./media/icon.svg). WoW skips pixels when it shrinks large images, so the icon can look grainy in the add-on list. Use these commands to make a 64 × 64 TGA for WoW and a PNG for the add-on sites.
 
 ```bash
 rsvg-convert -w 1024 media/icon.svg \
@@ -112,18 +114,20 @@ rsvg-convert -w 400 media/icon.svg -o media/logo.png # For the add-on sites
 
 ### Releasing
 
-Set `Version` in [SteamControllerCompanion.toc](./SteamControllerCompanion/SteamControllerCompanion.toc), then push a matching `v`-prefixed semantic version tag from an up-to-date `main`. The release fails if the tag doesn't match. The [release workflow](.github/workflows/release.yml) builds the archive and creates the GitHub Release. It can also upload the archive to CurseForge and Wago Addons.
+Set `Version` in [SteamControllerCompanion.toc](./SteamControllerCompanion/SteamControllerCompanion.toc). Bring `main` up to date, then tag it and push the tag. Use the same semantic version prefixed by `v`. The [release workflow](.github/workflows/release.yml) fails if the versions differ.
+
+The workflow builds the archive and creates a GitHub release. It can also upload the archive to CurseForge and Wago Addons.
 
 ```bash
 git tag -a v0.0.1 -m "Release v0.0.1"
 git push origin v0.0.1
 ```
 
-Each upload needs a repository variable and a secret. The workflow skips the upload if the variable is missing.
+Set a repository variable and a secret for each site. The workflow skips any site whose project ID is missing.
 
 - CurseForge uses `CURSEFORGE_PROJECT_ID` and `CURSEFORGE_TOKEN`
 - Wago Addons uses `WAGO_PROJECT_ID` and `WAGO_TOKEN`
 
-[docs/publishing.md](./docs/publishing.md) lists what to enter on both sites, including for manual uploads. Both sites use the text from [docs/add-on-page.md](./docs/add-on-page.md). After editing it, paste the updated text into both pages.
+The [publishing guide](./docs/publishing.md) covers both sites and manual uploads. When you edit [the add-on description](./docs/add-on-page.md), paste the updated text into both sites.
 
 This add-on is not affiliated with Blizzard Entertainment or Valve.

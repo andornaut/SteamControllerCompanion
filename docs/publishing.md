@@ -1,6 +1,6 @@
 # Publishing
 
-What to enter on [CurseForge](https://authors.curseforge.com) and [Wago Addons](https://addons.wago.io/developers).
+Use these details on [CurseForge](https://authors.curseforge.com) and [Wago Addons](https://addons.wago.io/developers).
 
 ## Project
 
@@ -16,15 +16,15 @@ What to enter on [CurseForge](https://authors.curseforge.com) and [Wago Addons](
 | Description           | [`add-on-page.md`](./add-on-page.md) without its title, as Markdown |
 | Screenshots           | None yet                                                            |
 
-Summary:
+Summary
 
 ```text
-Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the back buttons of the 2026 Steam Controller do. It also switches WoW between gamepad and mouse mode together with Steam. It needs the 2026 Steam Controller and Steam.
+Choose what the back buttons do in WoW Forever. Hold Menu to switch Steam and WoW from gamepad to mouse and keyboard or back again. Requires Steam and a 2026 Steam Controller.
 ```
 
 ## File
 
-Run `make package` to build the archive, or download it from the GitHub release.
+Run `make package` to build the archive or download it from the GitHub release.
 
 | Field        | Value                                                                      |
 | ------------ | -------------------------------------------------------------------------- |
@@ -34,8 +34,8 @@ Run `make package` to build the archive, or download it from the GitHub release.
 | Game version | WoW Forever 1.60.1, which is `Interface` 16001 in the add-on's `.toc` file |
 | Changelog    | "First release." for the first release, then the GitHub release notes      |
 
-Mention any changes to the Steam layout in the changelog because players copy the file themselves.
+List any changes to the Steam layout in the changelog so players know when to copy the file again.
 
 ## Automatic uploads
 
-The release workflow can upload each new version. For each site, set the project ID and API key as described under [Releasing](../README.md#releasing). Without the ID, the workflow skips that site and you need to upload the file by hand.
+To upload each release automatically, set the project ID and API key for each site as described in [Releasing](../README.md#releasing). The workflow skips sites without a project ID. Upload the file to those sites by hand.
