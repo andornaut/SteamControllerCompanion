@@ -16,14 +16,15 @@ Nothing has been released yet, so everything here describes the first release, 0
 | Main category         | Miscellaneous                                                  |
 | Additional categories | None. CurseForge allows up to four                             |
 | Logo                  | [`media/logo.png`](../media/logo.png), a 400 × 400 PNG         |
-| License               | MIT                                                            |
+| License               | MIT License                                                    |
+| Project distribution  | Allow distribution to 3rd party                                |
 | Source                | `https://github.com/andornaut/SteamControllerCompanion`        |
 | Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues` |
 | Additional images     | None yet. Add a screenshot of the `/scc` options later         |
 
 ### Summary
 
-CurseForge prefers one sentence that doesn't repeat the description.
+One line of up to 256 characters. CurseForge prefers a single sentence that doesn't repeat the description.
 
 ```text
 Choose what the back buttons of the 2026 Steam Controller do in WoW Forever, and switch Steam and WoW between gamepad and mouse and keyboard together.
@@ -31,7 +32,7 @@ Choose what the back buttons of the 2026 Steam Controller do in WoW Forever, and
 
 ### Description
 
-Paste this as Markdown. If the editor has no Markdown mode, paste the text and apply the formatting there. CurseForge wants links to other projects at the bottom, and doesn't allow links to downloads hosted elsewhere.
+Choose Markdown in the list above the editor, then paste this. CurseForge wants links to other projects at the bottom, and doesn't allow links to downloads hosted elsewhere.
 
 ```markdown
 Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft: Forever. It also keeps WoW's controls in step with Steam when you switch between gamepad and mouse and keyboard.
@@ -47,16 +48,16 @@ Steam Controller Companion lets you choose what the four back buttons do in Worl
 
 ## Setup
 
-The add-on includes a Steam controller layout, and the buttons only work with that layout. Follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the layout to Steam.
+The add-on includes a Steam controller layout that sends the shortcuts the add-on uses. Follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the layout to Steam.
 
-Type `/scc` in WoW to change your settings, check whether WoW sees a gamepad or see which back button you pressed last.
+Type `/scc` in WoW to change your settings, check whether WoW sees a gamepad or see the last back button shortcut that WoW received.
 
 After an update, check the changelog to see if the Steam layout has changed. If it has, copy the layout again.
 
 ## Good to know
 
 - WoW reloads its interface each time you switch modes. Wait for it to finish before you hold Menu again
-- WoW can't switch modes in combat. It switches the next time you press something after the fight
+- WoW can't switch modes in combat. Wait for the notice after the fight, then click or press a key such as Space to finish the switch
 - The add-on turns off WoW's "Interact on Left Click" option in gamepad mode, so that one tap only selects. It restores your setting in mouse and keyboard mode
 
 ## More
