@@ -61,7 +61,7 @@ If Steam starts in gamepad mode but WoW still expects a mouse and keyboard, pres
 
 In gamepad mode, tap either pad once to select a target. Tap twice to interact. Windows and buttons still respond to clicks as usual.
 
-For ground spells, turn off "Interact on Left Click" in WoW. This lets WoW handle the click that places the spell. You can also drag the left mouse button to turn the camera. If you keep the setting on, the add-on uses left click to select targets and you can turn the camera by dragging the right mouse button.
+While WoW is in gamepad mode, the add-on turns off WoW's "Interact on Left Click" option. WoW's own left click then only selects, and it also places ground spells and turns the camera when you drag. The add-on turns the option back on when you switch to mouse and keyboard mode, unless you had it off yourself. If you remove the add-on while in gamepad mode, turn the option back on in WoW.
 
 Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-on can't change them.
 

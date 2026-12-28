@@ -5,7 +5,6 @@ function tests.the_layouts_keys_work_without_any_setup()
 	local game = wow.new()
 	game.login()
 	for key, action in pairs({
-		["BUTTON1"] = "TARGETMOUSEOVER",
 		["CTRL-SHIFT-F9"] = "CLICK SteamControllerCompanionModeButton:mouse",
 		["CTRL-SHIFT-F10"] = "CLICK SteamControllerCompanionModeButton:gamepad",
 		["CTRL-SHIFT-F5"] = "TOGGLEAUTORUN",
@@ -285,18 +284,36 @@ function tests.presses_are_heard_only_in_mouse_mode()
 	assert(StartIn(MOUSE).listener:IsShown())
 end
 
-function tests.a_left_click_only_selects_in_gamepad_mode()
-	for style, action in pairs({ [GAMEPAD] = "TARGETMOUSEOVER", [MOUSE] = false }) do
-		local game = StartIn(style)
-		assert((game.bindings.BUTTON1 or false) == action, style)
-	end
+-- WoW's own left click then only selects, and places ground spells.
+function tests.interact_on_left_click_is_off_only_in_gamepad_mode()
+	local game = StartIn(GAMEPAD)
+	assert(game.cvars.interactOnLeftClick == "0")
+	assert(game.bindings.BUTTON1 == nil)
+	game.reload(MOUSE)
+	assert(game.cvars.interactOnLeftClick == "1", "the player's setting does not come back")
+	assert(game.bindings.BUTTON1 == nil)
+	game.reload(GAMEPAD)
+	assert(game.cvars.interactOnLeftClick == "0")
 end
 
-function tests.ground_targeting_keeps_native_clicks_when_left_click_interaction_is_off()
+function tests.a_player_who_keeps_interact_on_left_click_off_never_gets_it_back()
 	local game = wow.new()
 	game.cvars.interactOnLeftClick = "0"
 	game.login()
-	assert(game.bindings.BUTTON1 == nil)
+	game.reload(MOUSE)
+	assert(game.cvars.interactOnLeftClick == "0")
+
+	game = StartIn(GAMEPAD)
+	game.reload(MOUSE)
+	game.cvars.interactOnLeftClick = "0"
+	game.fire("CVAR_UPDATE", "interactOnLeftClick")
+	game.reload(GAMEPAD)
+	game.reload(MOUSE)
+	assert(game.cvars.interactOnLeftClick == "0")
+end
+
+function tests.a_left_click_only_selects_when_the_player_turns_interacting_on_in_gamepad_mode()
+	local game = StartIn(GAMEPAD)
 	game.cvars.interactOnLeftClick = "1"
 	game.fire("CVAR_UPDATE", "interactOnLeftClick")
 	assert(game.bindings.BUTTON1 == "TARGETMOUSEOVER")
@@ -306,7 +323,6 @@ function tests.ground_targeting_keeps_native_clicks_when_left_click_interaction_
 	assert(game.bindings.BUTTON1 == "TARGETMOUSEOVER")
 	EndCombat(game)
 	assert(game.bindings.BUTTON1 == nil)
-	assert(game.cvarWrites == 0)
 end
 
 function tests.a_choice_changes_a_button_after_combat()

@@ -84,6 +84,18 @@ local function AddControls(game, frames)
 		game.fire("PLAYER_ENTERING_WORLD")
 	end
 
+	-- As WoW does after a mode change. The saved options stay.
+	function game.reload(style)
+		for index in pairs(frames) do
+			frames[index] = nil
+		end
+		for key in pairs(game.bindings) do
+			game.bindings[key] = nil
+		end
+		game.cvars.InputDeviceInterfaceStyle = style
+		game.login()
+	end
+
 	function game.option(name)
 		local found
 		for _, frame in ipairs(frames) do
@@ -168,7 +180,10 @@ local function GetInterface(game, frames)
 			GetCVar = function(name) return game.cvars[name] end,
 			SetCVar = function(name, value)
 				assert(not game.inCombat, name .. " changed in combat")
-				game.cvars[name], game.cvarWrites = value, game.cvarWrites + 1
+				game.cvars[name] = value
+				if name == "InputDeviceInterfaceStyle" then
+					game.cvarWrites = game.cvarWrites + 1
+				end
 			end,
 		},
 	}

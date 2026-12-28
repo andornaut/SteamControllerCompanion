@@ -191,6 +191,23 @@ local CLICKS = {
 	EDITBARS = "GamepadActionBarEditFrameEnterEditMode", -- WoW's own
 }
 
+-- With "Interact on Left Click" off, WoW's own left click only selects, and also places ground spells. So the option is
+-- off in gamepad mode. The mode changes only with a reload, so once per login is enough.
+local isLeftClickSet
+local function SetLeftClick()
+	isLeftClickSet = true
+	local db = SteamControllerCompanionDB
+	local isOn = C_CVar.GetCVar(INTERACT_CVAR) ~= "0"
+	if ns.IsGamepadMode() then
+		if isOn then
+			db.restoresLeftClick = true
+			C_CVar.SetCVar(INTERACT_CVAR, "0")
+		end
+	elseif db.restoresLeftClick and not isOn then
+		C_CVar.SetCVar(INTERACT_CVAR, "1")
+	end
+end
+
 -- Bindings cannot change in combat, so they wait for its end.
 function ns.ApplyController()
 	if InCombatLockdown() then
@@ -198,12 +215,15 @@ function ns.ApplyController()
 		return
 	end
 	pending = nil
+	if not isLeftClickSet then
+		SetLeftClick()
+	end
 	ClearOverrideBindings(frame)
 	local db = SteamControllerCompanionDB
 	UpdateListener()
 	SetOverrideBindingClick(frame, true, GAMEPAD_KEY, modeButton:GetName(), "gamepad")
 	SetOverrideBindingClick(frame, true, MOUSE_KEY, modeButton:GetName(), "mouse")
-	-- Leave ground spell placement to WoW whenever a single click already just selects.
+	-- For a player who turns the option on again in gamepad mode. Ground spells cannot be placed then.
 	if ns.IsGamepadMode() and C_CVar.GetCVar(INTERACT_CVAR) ~= "0" then
 		SetOverrideBinding(frame, true, "BUTTON1", "TARGETMOUSEOVER")
 	end
@@ -221,8 +241,13 @@ end
 
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function(_, event, cvar)
-	if event == "CVAR_UPDATE" and cvar ~= INTERACT_CVAR then
-		return
+	if event == "CVAR_UPDATE" then
+		if cvar ~= INTERACT_CVAR then
+			return
+		end
+		if isLeftClickSet and not ns.IsGamepadMode() and C_CVar.GetCVar(INTERACT_CVAR) == "0" then
+			SteamControllerCompanionDB.restoresLeftClick = nil -- The player's own choice
+		end
 	end
 	if event == "GAME_PAD_DISCONNECTED" and isSwitching and #C_GamePad.GetAllDeviceIDs() == 0 then
 		-- A disconnected controller may never send the release that ends a Menu hold.
