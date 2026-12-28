@@ -21,9 +21,7 @@ We've only tested this on Linux.
 WoW can see the controller twice and get every button past the layout. To prevent that, add this line to the game's launch options in Steam:
 
 ```text
-SDL_GAMECONTROLLER_IGNORE_DEVICES=0x28de/0x1302,0x28de/0x1303,0x28de/0x1304 PROTON_DISABLE_HIDRAW=0x28DE/0x1302,0x28DE/0x1303,0x28DE/0x1304 %command%
+PROTON_DISABLE_HIDRAW=0x28DE/0x1302,0x28DE/0x1303,0x28DE/0x1304 %command%
 ```
-
-If only the pads work, put `SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD=1` in front of that line.
 
 For an automated setup on Linux, see this [Ansible role](https://github.com/andornaut/ansible-ctrl/tree/main/roles/games).
