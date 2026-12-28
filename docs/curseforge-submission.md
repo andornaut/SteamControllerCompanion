@@ -81,6 +81,8 @@ Download the archive from the GitHub release, or run `make package` to build it.
 | Game version | WoW Forever 1.60.1 and 1.60.2, which are `Interface` 16001 and 16002 in the add-on's `.toc` file |
 | Changelog    | [Copy from below](#changelog), as Markdown                                                       |
 
+Archive the old file only once CurseForge shows the new one as Approved.
+
 ### Changelog
 
 List any changes to the Steam layout so players know when to copy it again.
