@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Uploads an archive to CurseForge: publish-curseforge ARCHIVE CHANGELOG
+# Needs CURSEFORGE_PROJECT_ID and CURSEFORGE_TOKEN in the environment.
+set -euo pipefail
+archive=$1
+changelog=$2
+site=https://wow.curseforge.com
+forever=88568 # CurseForge's number for WoW Forever among the kinds of WoW
+toc=$(dirname -- "$0")/../SteamControllerCompanion/SteamControllerCompanion.toc
+: "${CURSEFORGE_PROJECT_ID:?}" "${CURSEFORGE_TOKEN:?}"
+
+# Interface 16001 is version 1.60.1.
+interface=$(sed -n 's/^## Interface: //p' "${toc}")
+game=${interface:0:1}.$((10#${interface:1:2})).$((10#${interface:3:2}))
+
+# The token stays out of the process list.
+request() {
+    curl -sS --fail-with-body -H @<(printf 'X-Api-Token: %s\n' "${CURSEFORGE_TOKEN}") "$@"
+}
+
+versions=$(request "${site}/api/game/wow/versions")
+id=$(jq -r --arg name "${game}" --argjson type "${forever}" \
+    'map(select(.gameVersionTypeID == $type and .name == $name))[0].id // empty' <<< "${versions}")
+if [[ -z ${id} ]]; then
+    printf 'CurseForge does not list WoW Forever %s.\n' "${game}" >&2
+    exit 1
+fi
+metadata=$(jq -n --arg name "$(basename -- "${archive}" .zip)" --argjson id "${id}" --rawfile changelog "${changelog}" \
+    '{displayName: $name, gameVersions: [$id], releaseType: "release", changelog: $changelog, changelogType: "markdown"}')
+request --form-string "metadata=${metadata}" -F "file=@${archive}" \
+    "${site}/api/projects/${CURSEFORGE_PROJECT_ID}/upload-file"
+printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${game}"

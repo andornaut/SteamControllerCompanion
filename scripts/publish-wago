@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Uploads an archive to Wago Addons: publish-wago ARCHIVE CHANGELOG
+# Needs WAGO_PROJECT_ID and WAGO_TOKEN in the environment.
+set -euo pipefail
+archive=$1
+changelog=$2
+site=https://addons.wago.io/api
+toc=$(dirname -- "$0")/../SteamControllerCompanion/SteamControllerCompanion.toc
+: "${WAGO_PROJECT_ID:?}" "${WAGO_TOKEN:?}"
+
+# Interface 16001 is version 1.60.1.
+interface=$(sed -n 's/^## Interface: //p' "${toc}")
+game=${interface:0:1}.$((10#${interface:1:2})).$((10#${interface:3:2}))
+
+versions=$(curl -sS --fail-with-body "${site}/data/game")
+if ! jq -e --arg game "${game}" '.patches.forever | index($game) != null' <<< "${versions}" > /dev/null; then
+    printf 'Wago does not list WoW Forever %s.\n' "${game}" >&2
+    exit 1
+fi
+metadata=$(jq -n --arg label "$(basename -- "${archive}" .zip)" --arg game "${game}" --rawfile changelog "${changelog}" \
+    '{label: $label, supported_forever_patches: [$game], stability: "stable", changelog: $changelog}')
+# The token stays out of the process list.
+curl -sS --fail-with-body -H @<(printf 'Authorization: Bearer %s\n' "${WAGO_TOKEN}") -H 'Accept: application/json' \
+    --form-string "metadata=${metadata}" -F "file=@${archive}" "${site}/projects/${WAGO_PROJECT_ID}/version"
+printf '\nUploaded %s for WoW Forever %s.\n' "${archive}" "${game}"

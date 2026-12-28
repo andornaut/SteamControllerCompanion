@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Prints how the add-on's layout differs from Steam's own desktop layout, mode by mode.
+
+compare-layout [STEAM_LAYOUT]    The path is needed when Steam is not installed in one of the usual folders.
+"""
+import pathlib
+import re
+import sys
+
+HOME = pathlib.Path.home()
+STEAM_LAYOUTS = [
+    HOME / folder / "Steam/controller_base/desktop_neptune.vdf"
+    for folder in (".local/share", ".var/app/com.valvesoftware.Steam/.local/share")
+]
+OURS = pathlib.Path(__file__).parent.parent / "SteamControllerCompanion/SteamLayout/controller_neptune_steam_controller_companion.vdf"
+
+
+def parse(path):
+    """Returns the file as nested lists of (name, value), because names can repeat."""
+    tokens = re.findall(r'"([^"]*)"|([{}])', path.read_text(errors="replace"))
+    position = 0
+
+    def read_block():
+        nonlocal position
+        items = []
+        while position < len(tokens) and tokens[position][1] != "}":
+            name = tokens[position][0]
+            position += 1
+            if tokens[position][1] == "{":
+                position += 1
+                items.append((name, read_block()))
+            else:
+                items.append((name, tokens[position][0]))
+            position += 1
+        return items
+
+    return read_block()[0][1]
+
+
+def describe(path):
+    """Returns {mode: {control: behavior}} and the mode that the layout starts in."""
+    layout = parse(path)
+    groups = {dict(value)["id"]: value for name, value in layout if name == "group"}
+    titles = {name: dict(value)["title"] for name, value in dict(layout)["actions"]}
+    presets = [dict(value) for name, value in layout if name == "preset"]
+    order = [titles[preset["name"]] for preset in presets]
+
+    def describe_binding(binding):
+        binding = binding.strip(" ,")
+        # Presets are numbered by their order in the file, so name the mode instead.
+        change = re.match(r"controller_action CHANGE_PRESET (\d+)(.*)", binding)
+        return f"change to {order[int(change[1]) - 1]}{change[2]}" if change else binding.lower()
+
+    modes = {}
+    for title, preset in zip(order, presets):
+        controls = modes[title] = {}
+        for group_id, source in preset["group_source_bindings"]:
+            if "inactive" in source:
+                continue
+            control, group = source.split()[0], dict(groups[group_id])
+            controls[f"{control} mode"] = group["mode"]
+            for name, value in group.get("settings", []):
+                controls[f"{control} setting {name}"] = value
+            for name, value in group["inputs"]:
+                for kind, activator in dict(value)["activators"]:
+                    activator = dict(activator)
+                    parts = [" + ".join(describe_binding(binding) for _, binding in activator.get("bindings", []))]
+                    parts += [f"{key}={setting}" for key, setting in activator.get("settings", [])]
+                    controls.setdefault(f"{control} {name} {kind}", []).append(", ".join(parts))
+        for name, value in dict(layout).get("settings", []):
+            controls[f"layout setting {name}"] = value
+    return modes, order[0]
+
+
+def main():
+    paths = [pathlib.Path(path) for path in sys.argv[1:]] or STEAM_LAYOUTS
+    steam_path = next((path for path in paths if path.is_file()), None)
+    if not steam_path:
+        sys.exit("Steam's desktop_neptune.vdf was not found. Give its path.")
+    (steam, steam_start), (ours, our_start) = describe(steam_path), describe(OURS)
+    if steam_start != our_start:
+        print(f"Starts in: {steam_start} -> {our_start}")
+    for mode in sorted(set(steam) | set(ours)):
+        before, after = steam.get(mode, {}), ours.get(mode, {})
+        for control in sorted(set(before) | set(after)):
+            if before.get(control) != after.get(control):
+                print(f"{mode}: {control}: {before.get(control, 'nothing')} -> {after.get(control, 'nothing')}")
+
+
+main()

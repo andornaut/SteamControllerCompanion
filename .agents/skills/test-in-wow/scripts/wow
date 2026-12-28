@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Drives World of Warcraft Forever on the local X11 desktop. SKILL.md describes the commands.
+set -euo pipefail
+export DISPLAY="${DISPLAY:-:0}"
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../../.." && pwd)
+process='_forever_.Wow.exe -l'
+
+fail() {
+    printf '%s\n' "$1" >&2
+    exit 1
+}
+
+running() { pgrep -f "${process}" >/dev/null; }
+
+# Typed text would land in the password prompt of a locked screen.
+require_unlocked() {
+    if pgrep -x 'xsecurelock|i3lock|slock' >/dev/null; then fail 'The screen is locked. Stop driving the desktop.'; fi
+}
+
+focus() {
+    require_unlocked
+    running || fail 'WoW is not running.'
+    local window
+    window=$(xdotool search --name '^World of Warcraft$' | tail -1)
+    [[ $(xdotool getactivewindow) == "${window}" ]] || { xdotool windowactivate --sync "${window}"; sleep 0.7; }
+}
+
+addons() {
+    [[ -d ${WOW_FOREVER_DIR:-} ]] || fail 'Set WOW_FOREVER_DIR to the _forever_ directory.'
+    printf '%s\n' "${WOW_FOREVER_DIR}/Interface/AddOns"
+}
+
+command=${1:-}
+shift || true
+case "${command}" in
+    install)
+        target=$(addons)/SteamControllerCompanion
+        mkdir -p -- "${target}"
+        cp -R -- "${root}/SteamControllerCompanion/." "${target}/"
+        diff -r -- "${root}/SteamControllerCompanion" "${target}" && printf 'installed\n'
+        ;;
+    chat)
+        focus
+        xdotool key Return; sleep 0.7
+        xdotool type --delay 25 "$1"; sleep 0.3
+        xdotool key Return
+        ;;
+    key) focus; xdotool key "$1" ;;
+    # WoW misses a click that has no hold time.
+    click)
+        focus
+        xdotool mousemove "$1" "$2"; sleep 0.6
+        xdotool mousedown 1; sleep 0.12; xdotool mouseup 1
+        ;;
+    move) focus; xdotool mousemove "$1" "$2" ;;
+    shot) require_unlocked; import -window root "$1" ;;
+    quit)
+        "$0" chat /quit
+        for _ in {1..35}; do running || exit 0; sleep 1; done
+        fail 'WoW did not quit.'
+        ;;
+    # Presses Play at the given position in Battle.net, then enters the world with the selected character.
+    play)
+        require_unlocked
+        xdotool mousemove "$1" "$2"; sleep 0.4; xdotool click 1
+        for _ in {1..30}; do running && break; sleep 1; done
+        running || fail 'WoW did not start.'
+        sleep 24
+        focus
+        xdotool key Return
+        sleep 30
+        ;;
+    *) fail 'Usage: wow install|chat TEXT|key KEY|click X Y|move X Y|shot FILE|quit|play X Y' ;;
+esac

@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+# Write access is granted only to the job that creates the release.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Publishing waits on the same checks that guard main, since workflows do not wait on each other.
+  attributions:
+    uses: ./.github/workflows/ai-attributions.yml
+
+  test:
+    uses: ./.github/workflows/test.yml
+
+  release:
+    name: Release
+    needs: [attributions, test]
+    runs-on: ubuntu-latest
+    # A job still going at fifteen minutes has hung rather than failed; the default cap is six hours.
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the tag matches the add-on version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(sed -n 's/^## Version: //p' SteamControllerCompanion/SteamControllerCompanion.toc)"
+          [ "$TAG" = "v$version" ] || {
+            echo "Tag $TAG does not match add-on version $version"
+            exit 1
+          }
+
+      - name: Package
+        run: make package
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3.1.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          make_latest: "true"
+          files: dist/*
+
+  # Skipped until the CURSEFORGE_PROJECT_ID variable exists.
+  curseforge:
+    name: CurseForge
+    needs: release
+    if: vars.CURSEFORGE_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release download "$TAG" --pattern "*.zip" --dir dist
+          gh release view "$TAG" --json body --jq .body > dist/changelog.md
+
+      - name: Upload to CurseForge
+        env:
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: ./scripts/publish-curseforge dist/*.zip dist/changelog.md
+
+  # Skipped until the WAGO_PROJECT_ID variable exists.
+  wago:
+    name: Wago
+    needs: release
+    if: vars.WAGO_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release download "$TAG" --pattern "*.zip" --dir dist
+          gh release view "$TAG" --json body --jq .body > dist/changelog.md
+
+      - name: Upload to Wago
+        env:
+          WAGO_PROJECT_ID: ${{ vars.WAGO_PROJECT_ID }}
+          WAGO_TOKEN: ${{ secrets.WAGO_TOKEN }}
+        run: ./scripts/publish-wago dist/*.zip dist/changelog.md

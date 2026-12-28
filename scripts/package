@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Builds dist/SteamControllerCompanion-<version>.zip and its checksum, laid out for the AddOns folder.
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+root=${PWD}
+version=$(sed -n 's/^## Version: //p' SteamControllerCompanion/SteamControllerCompanion.toc)
+archive=SteamControllerCompanion-${version}.zip
+stage=$(mktemp -d)
+trap 'rm -rf -- "${stage}"' EXIT
+mkdir -p dist
+rm -f -- "dist/${archive}" "dist/${archive}.sha256"
+cp -R SteamControllerCompanion "${stage}/"
+cp LICENSE "${stage}/SteamControllerCompanion/"
+(cd -- "${stage}" && zip -q -r -X "${root}/dist/${archive}" SteamControllerCompanion)
+(cd dist && sha256sum "${archive}" > "${archive}.sha256")
+printf 'dist/%s\n' "${archive}"

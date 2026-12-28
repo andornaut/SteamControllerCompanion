@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+checkout=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+# shellcheck source=tests/container/stock
+source "${checkout}/tests/container/stock"
+action=${1:-check}
+case "${action}" in check|lint|test) ;; *) exit 2 ;; esac
+stock_begin "${checkout}"
+node_version=$(<"${checkout}/.nvmrc")
+lua_image=steamcontrollercompanion-lua
+docker build --quiet --tag "${lua_image}" "${checkout}/tests/container" >/dev/null
+if [[ ${action} != lint ]]; then
+    stock_run "${lua_image}" -- lua5.1 tests/run.lua
+fi
+if [[ ${action} != test ]]; then
+    stock_run "${lua_image}" -- luacheck --quiet SteamControllerCompanion tests
+    STOCK_NETWORK=bridge stock_run "node:${node_version}" -- sh tests/container/markdown
+    stock_readonly koalaman/shellcheck:v0.12.0 /bin/shellcheck -x -P SCRIPTDIR tests/container/stock tests/container/check-stock tests/container/markdown scripts/package scripts/publish-curseforge scripts/publish-wago .agents/skills/test-in-wow/scripts/wow .agents/skills/test-in-wow/scripts/steam-layout
+fi
+stock_finish

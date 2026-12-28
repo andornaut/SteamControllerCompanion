@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+npm ci --ignore-scripts --maxsockets=1 --no-audit --no-fund
+npm run --silent lint
+exec npm run --silent lint:markdown
