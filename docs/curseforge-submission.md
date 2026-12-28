@@ -62,7 +62,7 @@ In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option, so 
 
 ## More
 
-To fill WoW's gamepad bars automatically, see the separate add-on [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars). Each add-on also works on its own.
+To fill WoW's gamepad bars automatically, see the separate add-on [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars).
 
 The [source and the full guide](https://github.com/andornaut/SteamControllerCompanion) are on GitHub, where you can also report problems.
 
