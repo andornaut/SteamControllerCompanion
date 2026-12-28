@@ -21,7 +21,7 @@ function tests.travel_prefers_a_usable_mount_then_a_spell()
 	local game = wow.new()
 	game.mounts = { 5 }
 	game.login()
-	assert(game.bindings["SHIFT-F11"] == nil)
+	assert(game.bindings["SHIFT-F11"] == "CLICK SteamControllerCompanionNothingButton")
 	game.travelSpell = 2645
 	game.fire("SPELLS_CHANGED")
 	assert(game.bindings["SHIFT-F11"] == "SPELL Spell 2645")
@@ -227,6 +227,14 @@ function tests.a_choice_changes_a_button_after_combat()
 	game.inCombat = false
 	game.fire("PLAYER_REGEN_ENABLED")
 	assert(game.bindings["CTRL-F12"] == "OPENALLBAGS")
+end
+
+-- WoW uses the binding of F12 for an unbound Ctrl-F12.
+function tests.none_binds_a_button_that_does_nothing()
+	local game = wow.new()
+	game.login()
+	game.choose("R4 (upper right back button)", "None")
+	assert(game.bindings["CTRL-F12"] == "CLICK SteamControllerCompanionNothingButton")
 end
 
 function tests.the_holds_offer_only_what_the_back_buttons_do_not()

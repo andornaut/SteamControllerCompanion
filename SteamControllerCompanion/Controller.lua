@@ -3,7 +3,7 @@ local _, ns = ...
 
 -- Holding Menu changes Steam's own mode and sends the key of the WoW mode that goes with it.
 local GAMEPAD_KEY, MOUSE_KEY = "CTRL-SHIFT-F10", "CTRL-F11"
--- Values other than NONE, TRAVEL and those in CLICKS are the names of WoW's own bindings.
+-- Values other than TRAVEL and those in CLICKS are the names of WoW's own bindings.
 ns.BUTTON_ACTIONS = {
 	{ "NONE", "None" },
 	{ "TOGGLEWORLDMAP", "Map" },
@@ -54,6 +54,9 @@ end)
 
 local optionsButton = CreateFrame("Button", "SteamControllerCompanionOptionsButton")
 optionsButton:SetScript("OnClick", function() ns.OpenOptions() end)
+
+-- Without a binding, WoW uses that of the same key with fewer modifiers. Shift-F11 would open a bag, as F11 does.
+local nothingButton = CreateFrame("Button", "SteamControllerCompanionNothingButton")
 
 function ns.IsGamepadMode()
 	return C_InputInterfaceStyle.GetCurrentStyle() == Enum.InputDeviceInterfaceType.Gamepad
@@ -164,7 +167,7 @@ local function HasMount()
 	return false
 end
 
--- Binds the best way to travel that the character has now, if any.
+-- Binds the best way to travel that the character has now, or nothing.
 local function BindTravel(key)
 	if HasMount() then
 		SetOverrideBindingClick(frame, true, key, mountButton:GetName())
@@ -176,9 +179,11 @@ local function BindTravel(key)
 			return
 		end
 	end
+	SetOverrideBindingClick(frame, true, key, nothingButton:GetName())
 end
 
 local CLICKS = {
+	NONE = nothingButton:GetName(),
 	OPTIONS = optionsButton:GetName(),
 	EDITBARS = "GamepadActionBarEditFrameEnterEditMode", -- WoW's own
 }
@@ -206,7 +211,7 @@ function ns.ApplyController()
 			BindTravel(button.key)
 		elseif CLICKS[action] then
 			SetOverrideBindingClick(frame, true, button.key, CLICKS[action])
-		elseif action ~= "NONE" then
+		else
 			SetOverrideBinding(frame, true, button.key, action)
 		end
 	end
