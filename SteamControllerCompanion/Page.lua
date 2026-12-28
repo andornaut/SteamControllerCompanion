@@ -157,7 +157,7 @@ local function Sort(choices)
 end
 
 -- Each choice has a saved value, a label and an optional hint.
-function ns.AddDropdown(name, choices, db, key, default, onChange, tooltip)
+function ns.AddDropdown(name, choices, db, key, default, onChange)
 	local dropdown = CreateFrame("Button", nil, content)
 	dropdown.choices, dropdown.onChange = Sort(choices), onChange
 	dropdown:SetSize(CONTROL_WIDTH, 25)
@@ -181,7 +181,7 @@ function ns.AddDropdown(name, choices, db, key, default, onChange, tooltip)
 			end
 		end
 		dropdown:SetText(selected[2])
-		dropdown.tooltip = selected[3] or tooltip
+		dropdown.tooltip = selected[3]
 	end
 	function dropdown.Reset() dropdown.Choose(default) end
 	dropdown:SetScript("OnClick", OpenList)

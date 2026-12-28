@@ -40,7 +40,7 @@ Steam Controller Companion is an add-on for World of Warcraft: Forever that lets
 - Set L4, L5, R4 and R5 to open your map, bags, calendar, achievements, talents, guild, character panel, spellbook, quest log, group finder or friends list. You can also use them to toggle auto-run or to travel by mount, Travel Form or Ghost Wolf
 - Move the pointer with the right pad and zoom with the left pad. Tap or press either pad once to select something or twice to use it
 - Hold Menu to switch both Steam and WoW from gamepad to mouse and keyboard or back again
-- Hold View to open this add-on's options
+- Hold View to open this add-on's options, or set it to any of the actions above
 
 ## Getting started
 

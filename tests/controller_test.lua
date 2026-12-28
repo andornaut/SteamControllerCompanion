@@ -27,7 +27,7 @@ end
 
 function tests.only_invalid_saved_actions_revert_to_their_button_defaults()
 	local game = wow.new()
-	SteamControllerCompanionDB = { l4 = "UNKNOWN", l5 = "OPTIONS", r4 = "OPENALLBAGS", view = "TRAVEL" }
+	SteamControllerCompanionDB = { l4 = "UNKNOWN", l5 = "UNKNOWN", r4 = "OPENALLBAGS", view = "UNKNOWN" }
 	game.login()
 	assert(#game.printed == 3)
 	assert(game.bindings["CTRL-SHIFT-F5"] == "TOGGLEAUTORUN")
@@ -374,24 +374,14 @@ function tests.none_binds_a_button_that_does_nothing()
 	assert(game.bindings["CTRL-SHIFT-F7"] == "CLICK SteamControllerCompanionNothingButton")
 end
 
-function tests.the_holds_offer_only_what_the_back_buttons_do_not()
+function tests.holding_view_and_the_back_buttons_offer_the_same_actions()
 	local game = wow.new()
 	game.login()
-	local function GetChoices(name)
-		game.page:Show()
-		local dropdown = game.option(name)
-		dropdown:OnClick()
-		local choices = game.listed()
-		dropdown:OnClick()
-		return choices
-	end
-	local names = { "Open this add-on's options" }
-	local held, pressed = GetChoices("Hold View"), GetChoices("R5 (lower right back button)")
-	for _, name in ipairs(names) do
-		assert(held[name] and not pressed[name], name)
-		held[name] = nil
-	end
-	assert(next(held) == nil)
+	game.choose("Hold View", "Map")
+	assert(game.bindings["CTRL-SHIFT-F4"] == "TOGGLEWORLDMAP")
+	game.choose("R5 (lower right back button)", "Open this add-on's options")
+	assert(game.bindings["CTRL-SHIFT-F8"] == "CLICK SteamControllerCompanionOptionsButton")
+	assert(game.option("R5 (lower right back button)").tooltip:find("combat"))
 end
 
 function tests.holding_view_opens_the_options_by_default()
@@ -447,12 +437,8 @@ function tests.choices_are_alphabetical_with_none_last()
 	game.login()
 	for _, dropdown in ipairs(game.dropdowns()) do
 		local choices = dropdown.choices
-		local count = #choices
-		if not dropdown.title:find("Hold", 1, true) then -- The holds have no None
-			assert(choices[count][2] == "None", dropdown.title .. " has " .. choices[count][2] .. " last")
-			count = count - 1
-		end
-		for index = 2, count do
+		assert(choices[#choices][2] == "None", dropdown.title .. " has " .. choices[#choices][2] .. " last")
+		for index = 2, #choices - 1 do
 			assert(choices[index - 1][2] < choices[index][2], dropdown.title .. ": " .. choices[index][2])
 		end
 	end

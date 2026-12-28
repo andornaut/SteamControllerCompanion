@@ -4,8 +4,9 @@ local _, ns = ...
 -- Holding Menu changes Steam's own mode and sends the key of the WoW mode that goes with it.
 local GAMEPAD_KEY, MOUSE_KEY = "CTRL-SHIFT-F10", "CTRL-SHIFT-F9"
 -- Values other than TRAVEL and those in CLICKS are the names of WoW's own bindings.
-ns.BUTTON_ACTIONS = {
+ns.ACTIONS = {
 	{ "NONE", "None" },
+	{ "OPTIONS", "Open this add-on's options", "Not available in combat." },
 	{ "TOGGLEWORLDMAP", "Map" },
 	{ "OPENALLBAGS", "Bags" },
 	{ "TRAVEL", "Travel (mount or form)", "If you can't mount here, Travel tries Travel Form or Ghost Wolf." },
@@ -19,9 +20,6 @@ ns.BUTTON_ACTIONS = {
 	{ "TOGGLETALENTS", "Talents" },
 	{ "CALENDAR", "Calendar" },
 	{ "TOGGLEGUILDTAB", "Guild" },
-}
-ns.HOLD_ACTIONS = {
-	{ "OPTIONS", "Open this add-on's options" },
 }
 -- The add-on cannot see these buttons itself. The add-on's layout in Steam sends these keys for them. The
 -- options list them in this order, which is Steam's.
@@ -244,7 +242,7 @@ local function LoadAction(button, saved)
 	if saved == nil then
 		return button.default
 	end
-	for _, choice in ipairs(button.isHold and ns.HOLD_ACTIONS or ns.BUTTON_ACTIONS) do
+	for _, choice in ipairs(ns.ACTIONS) do
 		if saved == choice[1] then
 			return saved
 		end

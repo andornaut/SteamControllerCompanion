@@ -86,15 +86,14 @@ If you reconnect the controller or wake your computer, check that WoW sees the g
 
 Outside combat, open the options by holding <kbd>View</kbd>, with `/scc` or from the add-on menu by the minimap. The options apply to every character on your account.
 
-| Option                                                        | Choices                                                                                                                             |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
-| Hold <kbd>View</kbd>                                          | Open this add-on's options                                                                                                          |
-| Reset to defaults                                             | Resets every option on the page. Choose it, then "Press again to reset"                                                             |
+| Option                                                                                 | Choices                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd>, <kbd>R5</kbd> and holding <kbd>View</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Open this add-on's options, Quest log, Spellbook, Talents, Travel or None |
+| Reset to defaults                                                                      | Resets every option on the page. Choose it, then "Press again to reset"                                                                                         |
 
 [![Options](./screenshots/options.png)](./screenshots/options.png)
 
-Choose **None** to make a back button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
+Choose **None** to make a button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
 
 ### Keys sent by the layout
 

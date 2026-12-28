@@ -41,8 +41,7 @@ local function AddOptions()
 	ns.AddText("Choose what the back buttons and holding View do. Hold Menu to switch between the gamepad and the "
 		.. "mouse and keyboard.")
 	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
-		ns.AddDropdown(button.name, button.isHold and ns.HOLD_ACTIONS or ns.BUTTON_ACTIONS, SteamControllerCompanionDB,
-			button.id, button.default, ns.ApplyController, button.isHold and "Not available in combat." or nil)
+		ns.AddDropdown(button.name, ns.ACTIONS, SteamControllerCompanionDB, button.id, button.default, ns.ApplyController)
 	end
 
 	ns.AddHeading("Setup")
