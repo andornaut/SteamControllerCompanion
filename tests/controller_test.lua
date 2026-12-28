@@ -407,6 +407,22 @@ function tests.a_second_press_resets_the_options()
 	assert(game.bindings["CTRL-SHIFT-F7"] == "TOGGLEWORLDMAP")
 end
 
+function tests.the_cursor_returns_to_a_dropdown_that_already_has_the_new_hint()
+	local game = wow.new()
+	game.login()
+	local dropdown = game.option("Hold View")
+	local navigation, hint = _G.SmartNavigation, "unset"
+	local enter = navigation.HandlePanelOpen
+	function navigation.HandlePanelOpen(self, frame)
+		enter(self, frame)
+		if game.cursorIn == "window" then
+			hint = dropdown.tooltip
+		end
+	end
+	game.choose("Hold View", "Map")
+	assert(hint == nil, tostring(hint))
+end
+
 function tests.back_button_hints_follow_the_selected_action()
 	local game = wow.new()
 	game.login()

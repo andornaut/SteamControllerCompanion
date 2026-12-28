@@ -1,0 +1,16 @@
+# For CurseForge's Automatic Packaging, which is not in use. scripts/package builds the releases.
+package-as: SteamControllerCompanion
+
+move-folders:
+  SteamControllerCompanion/SteamControllerCompanion: SteamControllerCompanion
+
+ignore:
+  - docs
+  - media
+  - screenshots
+  - scripts
+  - tests
+  - Makefile
+  - README.md
+  - package-lock.json
+  - package.json

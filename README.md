@@ -30,7 +30,7 @@ Follow the [setup guide](./docs/steam-setup.md) to add WoW and the controller la
 
 Use this add-on together with [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars). This one lets you choose what the back buttons do and switches modes. The other one fills your gamepad bars. Each also works on its own.
 
-To update, replace the add-on folder and restart WoW. If the changelog says that the Steam layout has changed, [copy the layout](./docs/steam-setup.md#install-the-layout) again.
+To update, replace the add-on folder, [copy the layout](./docs/steam-setup.md#install-the-layout) again in case it has changed, and restart WoW.
 
 ## Usage
 

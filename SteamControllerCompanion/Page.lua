@@ -65,8 +65,8 @@ local function AddItem()
 	item:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
 	item:SetScript("OnClick", function(self)
 		local dropdown, value = list.dropdown, self.value
+		dropdown.Choose(value) -- Before the cursor returns to the dropdown and shows its hint.
 		CloseList()
-		dropdown.Choose(value)
 		dropdown.onChange()
 	end)
 	table.insert(items, item)

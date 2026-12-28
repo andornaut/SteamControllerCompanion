@@ -2,7 +2,7 @@
 
 What to enter for Steam Controller Companion on [CurseForge](https://authors.curseforge.com/#/projects/1911970), in the order of its forms. [Wago Addons](#wago-addons) uses the same text.
 
-The description and changelog are for version 0.0.1.
+The description is for the next version after 0.0.1.
 
 ## Project
 
@@ -50,7 +50,7 @@ Install the add-on, then follow the [setup guide](https://github.com/andornaut/S
 
 Enter `/scc` to open the options. They also show whether WoW sees a gamepad and the last back button shortcut that WoW received.
 
-After an update, check the changelog to see if the Steam layout has changed. If it has, copy the layout again.
+After an update, copy the layout again in case it has changed.
 
 ## Switching modes
 
@@ -79,17 +79,9 @@ Download the archive from the GitHub release, or run `make package` to build it.
 | Display name | `SteamControllerCompanion-<version>`                                                             |
 | Release type | Release                                                                                          |
 | Game version | WoW Forever 1.60.1 and 1.60.2, which are `Interface` 16001 and 16002 in the add-on's `.toc` file |
-| Changelog    | [Copy from below](#changelog), as Markdown                                                       |
+| Changelog    | Copy the notes of the GitHub release, as Markdown                                                |
 
 Archive the old file only once CurseForge shows the new one as Approved.
-
-### Changelog
-
-List any changes to the Steam layout so players know when to copy it again.
-
-```markdown
-First release.
-```
 
 ## Wago Addons
 
@@ -98,3 +90,5 @@ Enter the same values on [Wago Addons](https://addons.wago.io/developers), excep
 ## Automatic uploads
 
 The release workflow can upload each new version to both sites. For each site, set the project ID and API key as described under [Releasing](../README.md#releasing). Without the ID, the workflow skips that site and you need to upload the file by hand. It uses the GitHub release notes as the changelog, and it doesn't change the summary, description or images.
+
+The repository also has a `.pkgmeta` file for CurseForge's Automatic Packaging, which isn't in use.
