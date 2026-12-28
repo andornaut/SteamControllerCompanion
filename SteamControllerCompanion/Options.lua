@@ -25,7 +25,12 @@ local function AddDiagnostics()
 	listener:EnableKeyboard(true)
 	listener:SetScript("OnKeyDown", function(_, key)
 		local button = buttons[key]
-		if button and CreateKeyChordStringUsingMetaKeyState(key) == button.key then
+		if not button then
+			return
+		end
+		-- WoW can report Alt even when it runs the binding without Alt.
+		local chord = CreateKeyChordStringUsingMetaKeyState(key)
+		if chord == button.key or chord == "ALT-" .. button.key then
 			lastKey:SetText("Last back button key: " .. button.id:upper() .. " (" .. button.key .. ")")
 		end
 	end)
@@ -37,8 +42,7 @@ local function AddOptions()
 		.. "mouse and keyboard.")
 	for _, button in ipairs(ns.CONTROLLER_BUTTONS) do
 		ns.AddDropdown(button.name, button.isHold and ns.HOLD_ACTIONS or ns.BUTTON_ACTIONS, SteamControllerCompanionDB,
-			button.id, button.default, ns.ApplyController, button.isHold and "Not available in combat."
-			or "If you can't mount here, Travel tries Travel Form or Ghost Wolf.")
+			button.id, button.default, ns.ApplyController, button.isHold and "Not available in combat." or nil)
 	end
 
 	ns.AddHeading("Setup")

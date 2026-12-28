@@ -389,6 +389,21 @@ function tests.a_second_press_resets_the_options()
 	assert(game.bindings["CTRL-SHIFT-F7"] == "TOGGLEWORLDMAP")
 end
 
+function tests.back_button_hints_follow_the_selected_action()
+	local game = wow.new()
+	game.login()
+	local name = "L5 (lower left back button)"
+	local button = game.option(name)
+	assert(button.tooltip:find("Travel"))
+	game.choose(name, "Achievements")
+	assert(button.tooltip:find("achievement"))
+	game.choose(name, "Map")
+	assert(not button.tooltip)
+	game.option("Reset to defaults"):OnClick()
+	game.option("Reset to defaults"):OnClick()
+	assert(button.tooltip:find("Travel"))
+end
+
 function tests.every_dropdown_offers_its_default()
 	local game = wow.new()
 	game.login()
@@ -498,7 +513,7 @@ function tests.the_slash_command_and_the_addon_menu_open_the_options()
 	end
 end
 
-function tests.only_exact_back_button_keys_update_the_last_key()
+function tests.back_button_keys_require_both_control_and_shift()
 	local game = StartIn(GAMEPAD)
 	assert(game.hasText("Last back button key: none yet"))
 	for index, button in ipairs({ "L4", "L5", "R4", "R5" }) do
@@ -512,11 +527,21 @@ function tests.only_exact_back_button_keys_update_the_last_key()
 	end
 	game.pressKey("F5")
 	game.pressKey("F6", "SHIFT")
-	game.pressKey("F7", "ALT-CTRL-SHIFT")
+	game.pressKey("F7", "ALT-CTRL")
+	game.pressKey("F7", "CTRL-SHIFT-META")
 	game.pressKey("F4", "CTRL-SHIFT")
 	game.pressKey("F9", "CTRL-SHIFT")
 	assert(game.hasText("Last back button key: R5"))
 	AssertMode(game, GAMEPAD, 0)
+end
+
+function tests.extra_alt_reported_by_wow_does_not_hide_a_back_button()
+	local game = StartIn(GAMEPAD)
+	game.pressKey("F7", "ALT")
+	assert(game.hasText("Last back button key: none yet"))
+	game.pressKey("F7", "ALT-CTRL-SHIFT")
+	assert(game.hasText("Last back button key: R4 (CTRL-SHIFT-F7)"))
+	assert(game.bindings["CTRL-SHIFT-F7"] == "TOGGLEWORLDMAP")
 end
 
 function tests.gamepad_status_follows_the_devices_wow_still_sees()

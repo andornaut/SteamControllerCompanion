@@ -108,15 +108,18 @@ local function OpenList(dropdown)
 end
 
 local function ShowTooltip(control)
+	if not control.tooltip then
+		return
+	end
 	GameTooltip:SetOwner(control, "ANCHOR_RIGHT")
 	GameTooltip:SetText(control.title, 1, 1, 1)
 	GameTooltip:AddLine(control.tooltip, nil, nil, nil, true)
 	GameTooltip:Show()
 end
 
-local function AddControl(control, title, tooltip)
+local function AddControl(control, title)
 	control:SetPoint("LEFT", content, "TOPLEFT", CONTROL_X, -height - ROW_HEIGHT / 2)
-	control.title, control.tooltip = title, tooltip
+	control.title = title
 	control:SetScript("OnEnter", ShowTooltip)
 	control:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	table.insert(controls, control)
@@ -154,7 +157,7 @@ local function Sort(choices)
 	return sorted
 end
 
--- Each choice is a saved value and its label.
+-- Each choice has a saved value, a label and an optional hint.
 function ns.AddDropdown(name, choices, db, key, default, onChange, tooltip)
 	local dropdown = CreateFrame("Button", nil, content)
 	dropdown.choices, dropdown.onChange = Sort(choices), onChange
@@ -171,11 +174,15 @@ function ns.AddDropdown(name, choices, db, key, default, onChange, tooltip)
 	function dropdown.GetValue() return db[key] end
 	function dropdown.Choose(value)
 		db[key] = value
-		local text = choices[1][2]
+		local selected = choices[1]
 		for _, choice in ipairs(choices) do
-			text = choice[1] == value and choice[2] or text
+			if choice[1] == value then
+				selected = choice
+				break
+			end
 		end
-		dropdown:SetText(text)
+		dropdown:SetText(selected[2])
+		dropdown.tooltip = selected[3] or tooltip
 	end
 	function dropdown.Reset() dropdown.Choose(default) end
 	dropdown:SetScript("OnClick", OpenList)
@@ -186,7 +193,7 @@ function ns.AddDropdown(name, choices, db, key, default, onChange, tooltip)
 	local label = content:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 	label:SetPoint("LEFT", content, "TOPLEFT", LABEL_X, -height - ROW_HEIGHT / 2)
 	label:SetText(name)
-	AddControl(dropdown, name, tooltip)
+	AddControl(dropdown, name)
 end
 
 local function ResetAll()
@@ -221,7 +228,8 @@ function ns.AddResetButton(tooltip)
 			ResetAll()
 		end
 	end)
-	AddControl(button, RESET_TEXT, tooltip)
+	button.tooltip = tooltip
+	AddControl(button, RESET_TEXT)
 	button:SetScript("OnLeave", function(self)
 		self.isAsking = false
 		self:SetText(RESET_TEXT)

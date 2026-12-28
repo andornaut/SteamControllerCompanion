@@ -77,7 +77,7 @@ Outside combat, type `/scc` or choose Steam Controller Companion from WoW's add-
 
 ### Check your controller
 
-Open `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button, then reopen the options if needed. The last back button shows which shortcut reached WoW. A keyboard can send the same shortcut.
+Open `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button, then reopen the options if needed. The last back button shows which shortcut reached WoW. A keyboard can send the same shortcut. This display ignores Alt because WoW sometimes reports it even when you release it.
 
 If you reconnect the controller or wake your computer, check that WoW sees the gamepad again. If Steam is in gamepad mode, press a gamepad button to get WoW back into that mode.
 
