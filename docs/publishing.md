@@ -7,7 +7,7 @@ What to enter on [CurseForge](https://authors.curseforge.com) and [Wago Addons](
 | Field                 | Value                                                               |
 | --------------------- | ------------------------------------------------------------------- |
 | Name                  | Steam Controller Companion                                          |
-| Logo                  | None yet. CurseForge takes 400x400                                  |
+| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                      |
 | Main category         | Miscellaneous                                                       |
 | Additional categories | None                                                                |
 | License               | MIT                                                                 |

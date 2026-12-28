@@ -5,6 +5,7 @@
 ## Version: 0.0.1
 ## X-License: MIT
 ## X-Website: https://github.com/andornaut/SteamControllerCompanion
+## IconTexture: Interface\AddOns\SteamControllerCompanion\Icon
 ## AddonCompartmentFunc: SteamControllerCompanion_OpenOptions
 ## SavedVariables: SteamControllerCompanionDB
 

@@ -102,7 +102,7 @@ The [tests](./tests) run the add-on against a [stand-in for WoW's API](./tests/w
 
 After changing or adding Lua files in the AddOns folder, enter `/reload` in WoW. Restart WoW after adding a new image.
 
-The add-on has no icon yet. Draw it in `media/icon.svg`, then convert it and add `## IconTexture: Interface\AddOns\SteamControllerCompanion\Icon` to the `.toc` file. WoW reads a 64 x 64 TGA version. When WoW shrinks a larger image, it skips pixels, which makes the icon look noisy in the add-on list:
+The icon is drawn in [`media/icon.svg`](./media/icon.svg). WoW reads a 64 x 64 TGA version. When WoW shrinks a larger image, it skips pixels, which makes the icon look noisy in the add-on list:
 
 ```bash
 rsvg-convert -w 1024 media/icon.svg \
