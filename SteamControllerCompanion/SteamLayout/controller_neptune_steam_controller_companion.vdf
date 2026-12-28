@@ -87,11 +87,38 @@
 			{
 				"activators"
 				{
-					"Soft_Press"
+					"Start_Press"
+					{
+						"bindings"
+						{
+							"binding"		"controller_action empty_binding"
+						}
+						"settings"
+						{
+							"interruptable"		"0"
+						}
+					}
+					"Full_Press"
 					{
 						"bindings"
 						{
 							"binding"		"mouse_button LEFT"
+						}
+						"settings"
+						{
+							"haptic_intensity"		"0"
+						}
+					}
+					"Double_Press"
+					{
+						"bindings"
+						{
+							"binding"		"mouse_button RIGHT"
+						}
+						"settings"
+						{
+							"haptic_intensity"		"0"
+							"double_tap_time"		"250"
 						}
 					}
 				}
@@ -149,11 +176,38 @@
 			{
 				"activators"
 				{
-					"Soft_Press"
+					"Start_Press"
+					{
+						"bindings"
+						{
+							"binding"		"controller_action empty_binding"
+						}
+						"settings"
+						{
+							"interruptable"		"0"
+						}
+					}
+					"Full_Press"
+					{
+						"bindings"
+						{
+							"binding"		"mouse_button LEFT"
+						}
+						"settings"
+						{
+							"haptic_intensity"		"0"
+						}
+					}
+					"Double_Press"
 					{
 						"bindings"
 						{
 							"binding"		"mouse_button RIGHT"
+						}
+						"settings"
+						{
+							"haptic_intensity"		"0"
+							"double_tap_time"		"250"
 						}
 					}
 				}

@@ -35,10 +35,8 @@ The add-on's layout is based on Steam's Desktop Layout. It has the same two mode
 | ------------------------------------------ | -------------------------------------------------------- |
 | Right pad                                  | Move the mouse                                           |
 | Left pad                                   | Swipe up or down to zoom                                 |
-| Tap either pad once                        | Left click, which selects                                |
-| Tap either pad twice                       | Right click, which uses                                  |
-| Press the right pad                        | Left click, which selects                                |
-| Press the left pad                         | Right click, which uses                                  |
+| Tap or press either pad once               | Left click, which selects                                |
+| Tap or press either pad twice              | Right click, which uses                                  |
 | <kbd>L4</kbd>                              | Auto-run                                                 |
 | <kbd>L5</kbd>                              | Travel                                                   |
 | <kbd>R4</kbd>                              | Map                                                      |

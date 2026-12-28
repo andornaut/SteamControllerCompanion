@@ -110,6 +110,29 @@ function tests.holding_menu_sets_the_mode_that_goes_with_steams()
 	end
 end
 
+function tests.a_hold_of_the_other_mode_replaces_the_one_that_waits_for_its_release()
+	local game = StartIn(GAMEPAD)
+	local Click = game.SteamControllerCompanionModeButton.OnClick
+	Click(nil, "mouse", true)
+	Click(nil, "gamepad", true)
+	assert(not game.isVisible("Release Menu"), "the notice of the first hold stays")
+	Click(nil, "mouse", false)
+	Click(nil, "gamepad", false)
+	AssertMode(game, GAMEPAD, 0, "a late release")
+	HoldMenu(game, "mouse")
+	AssertMode(game, MOUSE, 1, "the next hold")
+end
+
+function tests.a_release_switches_when_a_reload_swallowed_its_press()
+	for _, style in ipairs({ GAMEPAD, MOUSE }) do
+		for mode, expected in pairs({ gamepad = GAMEPAD, mouse = MOUSE }) do
+			local game = StartIn(style)
+			game.SteamControllerCompanionModeButton.OnClick(nil, mode, false)
+			AssertMode(game, expected, style == expected and 0 or 1, mode)
+		end
+	end
+end
+
 function tests.the_first_press_after_combat_makes_the_change_that_combat_refused()
 	for name, press in pairs({
 		key = function(game) Hear(game, "OnKeyDown", "SPACE") end,
