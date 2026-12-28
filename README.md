@@ -3,33 +3,38 @@
 [![Test](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/andornaut/SteamControllerCompanion/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/MIT)
 
-Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft: Forever. It also keeps WoW's controls in sync when you switch modes in Steam.
-
-You'll need Steam and a 2026 Steam Controller.
+Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the four back buttons of the 2026 Steam Controller do. It also switches Steam and WoW between gamepad mode and mouse and keyboard mode together.
 
 ## Features
 
-- Use the back buttons to open your map, check your bags, mount up or start running
-- Use the right pad to move the pointer and the left pad to zoom. Tap either pad once to select something or twice to use it
-- Hold <kbd>Menu</kbd> to switch between gamepad mode and mouse and keyboard controls in both Steam and WoW
-- Hold <kbd>View</kbd> to open WoW's gamepad bar editor
-
-Pair Steam Controller Companion with [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) to get configurable back buttons and gamepad bars that fill automatically. Each add-on also works on its own.
+- Opens your map or bags, mounts up or starts running with the [back buttons](#controls)
+- Moves the pointer with the right pad and zooms with the left pad. [Tap](#clicks) either pad once to select something or twice to use it
+- [Switches](#switching-modes) both Steam and WoW between gamepad mode and mouse and keyboard mode when you hold <kbd>Menu</kbd>
+- Opens WoW's gamepad bar editor when you hold <kbd>View</kbd>
+- Lets you [choose](#configuration) what each back button and holding <kbd>View</kbd> do
 
 ## Getting started
 
-Copy the [`SteamControllerCompanion`](./SteamControllerCompanion) folder into WoW's `AddOns` folder.
+You need World of Warcraft: Forever, Steam and a 2026 Steam Controller.
+
+Copy the [`SteamControllerCompanion`](./SteamControllerCompanion) folder into WoW's `AddOns` folder:
 
 ```bash
 git clone https://github.com/andornaut/SteamControllerCompanion.git
 cp -r SteamControllerCompanion/SteamControllerCompanion "/path/to/World of Warcraft/_forever_/Interface/AddOns/"
 ```
 
-Follow the [setup guide](./docs/steam-setup.md) to add WoW and the controller layout to Steam. The add-on can't tell which layout you've selected.
+Follow the [setup guide](./docs/steam-setup.md) to add WoW and the controller layout to Steam, then start WoW from Steam. To check that it works, press <kbd>R4</kbd>. By default, it opens the map.
 
-## Controls
+Use this add-on together with [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars). This one lets you choose what the back buttons do and switches modes. The other one fills your gamepad bars. Each also works on its own.
 
-The add-on's layout is based on Steam's Desktop Layout. It has the same two modes but starts in gamepad mode. Here are the default controls in gamepad mode.
+To update, replace the add-on folder and restart WoW. If the changelog says that the Steam layout has changed, [copy the layout](./docs/steam-setup.md#install-the-layout) again.
+
+## Usage
+
+### Controls
+
+The add-on's layout is based on Steam's Desktop Layout. It has the same two modes but starts in gamepad mode. The add-on can't tell which layout you've selected. Here are the default controls in gamepad mode:
 
 | Control                                    | Action                                                   |
 | ------------------------------------------ | -------------------------------------------------------- |
@@ -67,18 +72,6 @@ The add-on restores your previous setting when you switch to mouse and keyboard 
 
 Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-on can't change them.
 
-## Configuration
-
-Outside combat, type `/scc` or choose Steam Controller Companion from WoW's add-on menu. Your settings apply to all your characters.
-
-| Option                                                        | Choices                                                                                                                             |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
-| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
-| Reset to defaults                                             | Press it twice to reset every option                                                                                                |
-
-Choose **None** to make a back button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
-
 ### Check your controller
 
 Type `/scc` and look under **Setup** to see whether WoW detects a gamepad. Press a back button and check **Last back button key**. The add-on records the shortcut even when the options are closed.
@@ -87,7 +80,19 @@ The display works in both modes. It also recognizes the same shortcuts from a ke
 
 If you reconnect the controller or wake your computer, check that WoW sees the gamepad again. If Steam is in gamepad mode, press a gamepad button to get WoW back into that mode.
 
-## Keys sent by the layout
+## Configuration
+
+Outside combat, open the options with `/scc` or from the add-on menu by the minimap. The options apply to every character on your account.
+
+| Option                                                        | Choices                                                                                                                             |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
+| Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
+| Reset to defaults                                             | Resets every option on the page. Choose it, then "Press again to reset"                                                             |
+
+Choose **None** to make a back button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
+
+### Keys sent by the layout
 
 | Control                              | Key                                             |
 | ------------------------------------ | ----------------------------------------------- |
@@ -103,13 +108,13 @@ The add-on overrides your bindings for the keys it uses. To get your bindings ba
 
 ## Developing
 
-You'll need Docker and GNU Make. Packaging also requires `zip` and `sha256sum`.
+Requires Docker and GNU Make.
 
 ```bash
 make check    # tests and lint, in containers
 make test     # Lua tests
 make lint     # luacheck, Prettier, markdownlint and shellcheck
-make package  # build dist/SteamControllerCompanion-<version>.zip and its SHA-256 checksum
+make package  # build dist/SteamControllerCompanion-<version>.zip and its .sha256 checksum (requires zip and sha256sum)
 ```
 
 `npm install` adds a commit hook that formats the staged files with Prettier.
@@ -142,6 +147,6 @@ Set a repository variable and a secret for each site. The workflow skips any sit
 - CurseForge uses `CURSEFORGE_PROJECT_ID` and `CURSEFORGE_TOKEN`
 - Wago Addons uses `WAGO_PROJECT_ID` and `WAGO_TOKEN`
 
-The [CurseForge submission guide](./docs/curseforge-submission.md) has the project details, summary and description to paste into the form. The [Wago submission guide](./docs/wago-submission.md) lists what differs there. When you edit the summary or description, paste the updated text into both sites.
+[docs/curseforge-submission.md](./docs/curseforge-submission.md) has the text and values to enter on both sites, including for manual uploads. After editing the description, paste it into both pages.
 
 This add-on is not affiliated with Blizzard Entertainment or Valve.

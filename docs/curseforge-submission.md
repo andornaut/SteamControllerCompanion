@@ -1,28 +1,28 @@
 # CurseForge submission
 
-These are the values of [the project on CurseForge](https://authors.curseforge.com/#/projects/1911970), in the order of its forms. For Wago Addons, see the [Wago submission guide](./wago-submission.md).
+What to enter for Steam Controller Companion on [CurseForge](https://authors.curseforge.com/#/projects/1911970), in the order of its forms. [Wago Addons](#wago-addons) uses the same text.
 
-## Project details
+The description and changelog are for version 0.0.1.
+
+## Project
 
 | Field                 | Value                                                          |
 | --------------------- | -------------------------------------------------------------- |
-| Game                  | World of Warcraft                                              |
-| Class                 | Addons                                                         |
-| Name                  | `Steam Controller Companion`                                   |
-| Summary               | See [Summary](#summary)                                        |
-| Description           | See [Description](#description)                                |
+| Name                  | Steam Controller Companion                                     |
+| Summary               | [Copy from below](#summary)                                    |
+| Description           | [Copy from below](#description), as Markdown                   |
+| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                 |
 | Main category         | Miscellaneous                                                  |
-| Additional categories | None. CurseForge allows up to four                             |
-| Logo                  | [`media/logo.png`](../media/logo.png), a 400 × 400 PNG         |
+| Additional categories | None                                                           |
 | License               | MIT License                                                    |
 | Project distribution  | Allow distribution to 3rd party                                |
 | Source                | `https://github.com/andornaut/SteamControllerCompanion`        |
 | Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues` |
-| Additional images     | None yet. Add a screenshot of the `/scc` options later         |
+| Images                | None yet                                                       |
 
 ### Summary
 
-One line of up to 256 characters. CurseForge prefers a single sentence that doesn't repeat the description.
+One line of up to 256 characters that doesn't repeat the description:
 
 ```text
 Choose what the back buttons of the 2026 Steam Controller do in WoW Forever, and switch Steam and WoW between gamepad and mouse and keyboard together.
@@ -30,12 +30,10 @@ Choose what the back buttons of the 2026 Steam Controller do in WoW Forever, and
 
 ### Description
 
-Choose Markdown in the list above the editor, then paste this. CurseForge wants links to other projects at the bottom, and doesn't allow links to downloads hosted elsewhere.
+CurseForge wants links to other projects at the bottom and doesn't allow links to downloads hosted elsewhere.
 
 ```markdown
-Steam Controller Companion lets you choose what the four back buttons do in World of Warcraft: Forever. It also keeps WoW's controls in step with Steam when you switch between gamepad and mouse and keyboard.
-
-**You'll need Steam and a 2026 Steam Controller.**
+Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the four back buttons of the 2026 Steam Controller do. It also switches Steam and WoW between gamepad mode and mouse and keyboard mode together.
 
 ## Features
 
@@ -44,48 +42,57 @@ Steam Controller Companion lets you choose what the four back buttons do in Worl
 - Hold Menu to switch both Steam and WoW from gamepad to mouse and keyboard or back again
 - Hold View to open WoW's gamepad bar editor or this add-on's options
 
-## Setup
+## Getting started
 
-The add-on includes a Steam controller layout that sends the shortcuts the add-on uses. Follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the layout to Steam.
+You need Steam and a 2026 Steam Controller.
 
-Type `/scc` in WoW to change your settings, check whether WoW sees a gamepad or see the last back button shortcut that WoW received.
+Install the add-on, then follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the included controller layout to Steam. Start WoW from Steam and press R4 to open the map.
+
+Enter `/scc` to open the options. They also show whether WoW sees a gamepad and the last back button shortcut that WoW received.
 
 After an update, check the changelog to see if the Steam layout has changed. If it has, copy the layout again.
 
-## Good to know
+## Switching modes
 
-- WoW reloads its interface each time you switch modes. Wait for it to finish before you hold Menu again
-- WoW can't switch modes in combat. Wait for the notice after the fight, then click or press a key such as Space to finish the switch
-- The add-on turns off WoW's "Interact on Left Click" option in gamepad mode, so that one tap only selects. It restores your setting in mouse and keyboard mode
+WoW reloads its interface each time you switch modes. Wait for it to finish before you hold Menu again.
+
+WoW can't switch modes in combat. Wait for the notice after the fight, then click or press a key such as Space to finish the switch.
+
+In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option, so that one tap only selects. It restores your setting in mouse and keyboard mode.
 
 ## More
 
-[Read the full guide, browse the source or report a problem on GitHub](https://github.com/andornaut/SteamControllerCompanion).
+To fill WoW's gamepad bars automatically, see the separate add-on [Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars). Each add-on also works on its own.
 
-[Gamepad Auto Bars](https://github.com/andornaut/GamepadAutoBars) fills WoW's gamepad bars for you. You can use either add-on on its own or both together.
+The [source and the full guide](https://github.com/andornaut/SteamControllerCompanion) are on GitHub, where you can also report problems.
 
 This add-on is not affiliated with Blizzard Entertainment or Valve.
 ```
 
 ## File
 
-Run `make package` to build the archive or download it from the GitHub release.
+Download the archive from the GitHub release, or run `make package` to build it.
 
-| Field            | Value                                                                      |
-| ---------------- | -------------------------------------------------------------------------- |
-| File             | `dist/SteamControllerCompanion-<version>.zip`                              |
-| Display name     | `SteamControllerCompanion-<version>`                                       |
-| Release type     | Release                                                                    |
-| Game version     | WoW Forever 1.60.1, which is `Interface` 16001 in the add-on's `.toc` file |
-| Changelog        | `First release.` for 0.0.1, then the GitHub release notes, as Markdown     |
-| Related projects | None. Gamepad Auto Bars is optional                                        |
+| Field        | Value                                                                      |
+| ------------ | -------------------------------------------------------------------------- |
+| File         | `SteamControllerCompanion-<version>.zip`                                   |
+| Display name | `SteamControllerCompanion-<version>`                                       |
+| Release type | Release                                                                    |
+| Game version | WoW Forever 1.60.1, which is `Interface` 16001 in the add-on's `.toc` file |
+| Changelog    | [Copy from below](#changelog), as Markdown                                 |
 
-List any changes to the Steam layout in the changelog so players know when to copy the file again.
+### Changelog
 
-## After approval
+List any changes to the Steam layout so players know when to copy it again.
 
-Set the project ID and API key as described in [Releasing](../README.md#releasing) to upload later releases automatically. Without the project ID, the workflow skips CurseForge and you need to upload the file by hand.
+```markdown
+First release.
+```
 
-After you edit the summary or description here, paste it into CurseForge and Wago Addons again.
+## Wago Addons
 
-CurseForge's rules are in its [project guide](https://support.curseforge.com/support/solutions/articles/9000197241-moderation-policies) and [moderation policies](https://support.curseforge.com/en/support/solutions/articles/9000197279-moderation-policies).
+Enter the same values on [Wago Addons](https://addons.wago.io/developers), except that the release type is Stable.
+
+## Automatic uploads
+
+The release workflow can upload each new version to both sites. For each site, set the project ID and API key as described under [Releasing](../README.md#releasing). Without the ID, the workflow skips that site and you need to upload the file by hand. It uses the GitHub release notes as the changelog, and it doesn't change the summary, description or images.
