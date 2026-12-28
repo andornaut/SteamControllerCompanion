@@ -6,19 +6,19 @@ The description and changelog are for version 0.0.1.
 
 ## Project
 
-| Field                 | Value                                                          |
-| --------------------- | -------------------------------------------------------------- |
-| Name                  | Steam Controller Companion                                     |
-| Summary               | [Copy from below](#summary)                                    |
-| Description           | [Copy from below](#description), as Markdown                   |
-| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                 |
-| Main category         | Miscellaneous                                                  |
-| Additional categories | None                                                           |
-| License               | MIT License                                                    |
-| Project distribution  | Allow distribution to 3rd party                                |
-| Source                | `https://github.com/andornaut/SteamControllerCompanion`        |
-| Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues` |
-| Images                | None yet                                                       |
+| Field                 | Value                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| Name                  | Steam Controller Companion                                                             |
+| Summary               | [Copy from below](#summary)                                                            |
+| Description           | [Copy from below](#description), as Markdown                                           |
+| Logo                  | [`media/logo.png`](../media/logo.png), 400x400                                         |
+| Main category         | Miscellaneous                                                                          |
+| Additional categories | None                                                                                   |
+| License               | MIT License                                                                            |
+| Project distribution  | Allow distribution to 3rd party                                                        |
+| Source                | `https://github.com/andornaut/SteamControllerCompanion`                                |
+| Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues`                         |
+| Images                | [`switch.png`](../screenshots/switch.png), [`options.png`](../screenshots/options.png) |
 
 ### Summary
 

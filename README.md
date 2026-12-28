@@ -5,6 +5,8 @@
 
 Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the four back buttons of the 2026 Steam Controller do. It also switches Steam and WoW between gamepad mode and mouse and keyboard mode together.
 
+[![Switching to gamepad mode](./screenshots/switch.png)](./screenshots/switch.png)
+
 ## Features
 
 - Opens your map or bags, mounts up or starts running with the [back buttons](#controls)
@@ -89,6 +91,8 @@ Outside combat, open the options with `/scc` or from the add-on menu by the mini
 | <kbd>L4</kbd>, <kbd>L5</kbd>, <kbd>R4</kbd> and <kbd>R5</kbd> | Achievements, Auto-run, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook, Talents, Travel or None |
 | Hold <kbd>View</kbd>                                          | Edit the gamepad bars in WoW's own editor, or open this add-on's options                                                            |
 | Reset to defaults                                             | Resets every option on the page. Choose it, then "Press again to reset"                                                             |
+
+[![Options](./screenshots/options.png)](./screenshots/options.png)
 
 Choose **None** to make a back button do nothing. For **Travel** and **Achievements**, point to the selected action to see when you can use it.
 
