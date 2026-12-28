@@ -16,5 +16,7 @@ if [[ ${action} != test ]]; then
     stock_run "${lua_image}" -- luacheck --quiet SteamControllerCompanion tests
     STOCK_NETWORK=bridge stock_run "node:${node_version}" -- sh tests/container/markdown
     stock_readonly koalaman/shellcheck:v0.12.0 /bin/shellcheck -x -P SCRIPTDIR tests/container/stock tests/container/check-stock tests/container/markdown scripts/package scripts/publish-curseforge scripts/publish-wago .agents/skills/test-in-wow/scripts/wow .agents/skills/test-in-wow/scripts/steam-layout
+    stock_readonly ghcr.io/astral-sh/ruff:0.17.8 /ruff check --no-cache .
+    stock_readonly ghcr.io/astral-sh/ruff:0.17.8 /ruff format --no-cache --check .
 fi
 stock_finish

@@ -1,0 +1,35 @@
+# Shared with the other repositories linted with ruff.
+line-length = 120
+
+# The script has no .py extension, and ruff finds files by extension.
+extend-include = ["scripts/compare-layout"]
+
+target-version = "py312"
+
+[lint]
+select = ["ALL"]
+ignore = [
+    # Mandates rather than checks: annotations, docstrings and copyright headers everywhere.
+    "ANN",
+    "D",
+    "CPY",
+    # Conflicts with the formatter.
+    "COM",
+    # Bans print(), which is the output of a command line script.
+    "T20",
+    # Style preferences about call shape and exception messages.
+    "FBT",
+    "EM",
+    "TRY003",
+    "PLR2004",
+    # Size and complexity ceilings.
+    "C901",
+    "PLR0911",
+    "PLR0912",
+    "PLR0913",
+    "PLR0915",
+    "PLR0917",
+    # Mandate a control-flow shape.
+    "TRY300",
+    "TRY301",
+]

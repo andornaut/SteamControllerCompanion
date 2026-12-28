@@ -3,6 +3,7 @@
 
 compare-layout [STEAM_LAYOUT]    The path is needed when Steam is not installed in one of the usual folders.
 """
+
 import pathlib
 import re
 import sys
@@ -12,7 +13,10 @@ STEAM_LAYOUTS = [
     HOME / folder / "Steam/controller_base/desktop_neptune.vdf"
     for folder in (".local/share", ".var/app/com.valvesoftware.Steam/.local/share")
 ]
-OURS = pathlib.Path(__file__).parent.parent / "SteamControllerCompanion/SteamLayout/controller_neptune_steam_controller_companion.vdf"
+OURS = (
+    pathlib.Path(__file__).parent.parent
+    / "SteamControllerCompanion/SteamLayout/controller_neptune_steam_controller_companion.vdf"
+)
 
 
 def parse(path):
@@ -56,14 +60,14 @@ def describe(path):
         for name, value in group.get("settings", []):
             controls[f"{control} setting {name}"] = value
         for name, value in group["inputs"]:
-            for kind, activator in dict(value)["activators"]:
-                activator = dict(activator)
+            for kind, fields in dict(value)["activators"]:
+                activator = dict(fields)
                 parts = [" + ".join(describe_binding(binding) for _, binding in activator.get("bindings", []))]
                 parts += [f"{key}={setting}" for key, setting in activator.get("settings", [])]
                 controls.setdefault(f"{control} {name} {kind}", []).append(", ".join(parts))
 
     modes = {}
-    for title, preset in zip(order, presets):
+    for title, preset in zip(order, presets, strict=True):
         controls = modes[title] = {}
         for group_id, source in preset["group_source_bindings"]:
             if "inactive" in source:

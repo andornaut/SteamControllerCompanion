@@ -114,7 +114,7 @@ Requires Docker and GNU Make.
 ```bash
 make check    # tests and lint, in containers
 make test     # Lua tests
-make lint     # luacheck, Prettier, markdownlint and shellcheck
+make lint     # luacheck, Prettier, markdownlint, shellcheck and ruff
 make package  # build dist/SteamControllerCompanion-<version>.zip and its .sha256 checksum (requires zip and sha256sum)
 ```
 
