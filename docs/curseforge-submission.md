@@ -16,8 +16,10 @@ The description is for version 0.0.1.
 | Additional categories | None                                                           |
 | License               | MIT License                                                    |
 | Project distribution  | Allow distribution to 3rd party                                |
+| Comments              | On                                                             |
 | Source                | `https://github.com/andornaut/SteamControllerCompanion`        |
 | Issues                | `https://github.com/andornaut/SteamControllerCompanion/issues` |
+| Automatic Packaging   | Off                                                            |
 | Images                | [`options.png`](../screenshots/options.png)                    |
 
 ### Summary
@@ -73,13 +75,14 @@ This add-on is not affiliated with Blizzard Entertainment or Valve.
 
 Download the archive from the GitHub release, or run `make package` to build it.
 
-| Field        | Value                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| File         | `SteamControllerCompanion-<version>.zip`                                                         |
-| Display name | `SteamControllerCompanion-<version>`                                                             |
-| Release type | Release                                                                                          |
-| Game version | WoW Forever 1.60.1 and 1.60.2, which are `Interface` 16001 and 16002 in the add-on's `.toc` file |
-| Changelog    | Copy the notes of the GitHub release, as Markdown                                                |
+| Field          | Value                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| File           | `SteamControllerCompanion-<version>.zip`                                                         |
+| Display name   | `SteamControllerCompanion-<version>`                                                             |
+| Release type   | Release                                                                                          |
+| Release option | Publish this file automatically once approved                                                    |
+| Game version   | WoW Forever 1.60.1 and 1.60.2, which are `Interface` 16001 and 16002 in the add-on's `.toc` file |
+| Changelog      | Copy the notes of the GitHub release, as Markdown                                                |
 
 Until CurseForge has approved the project, archive the old file as soon as the new one is uploaded. After that, archive it only once the new file shows as Approved.
 
@@ -91,4 +94,4 @@ Enter the same values on [Wago Addons](https://addons.wago.io/developers), excep
 
 The release workflow can upload each new version to both sites. For each site, set the project ID and API key as described under [Releasing](../README.md#releasing). Without the ID, the workflow skips that site and you need to upload the file by hand. It uses the GitHub release notes as the changelog, and it doesn't change the summary, description or images.
 
-The repository also has a `.pkgmeta` file for CurseForge's Automatic Packaging, which isn't in use.
+Leave CurseForge's Automatic Packaging off, because it would upload a second file for each release. The repository has a `.pkgmeta` file in case we use it later.
