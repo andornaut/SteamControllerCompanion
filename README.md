@@ -51,7 +51,7 @@ If you own a mount you can ride, Travel asks WoW to summon a random favorite. Pr
 
 ### Switching modes
 
-Hold <kbd>Menu</kbd> until you see the new mode on screen, then let go. This turns WoW's Gamepad (Alpha) mode on or off. WoW takes a few seconds to reload its interface each time.
+Hold <kbd>Menu</kbd> until you see the new mode on screen, then let go. This turns WoW's Gamepad (Alpha) mode on or off. WoW takes a few seconds to reload its interface each time. Wait for it before you hold <kbd>Menu</kbd> again, or WoW misses the second switch. If Steam and WoW end up in different modes, hold <kbd>Menu</kbd> once more.
 
 WoW can't switch modes in combat. If you hold <kbd>Menu</kbd> during a fight, WoW switches the next time you press something after combat.
 

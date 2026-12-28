@@ -76,8 +76,7 @@ local function ShowNotice(text, isGamepad)
 	notice:Show()
 end
 
-local isSwitching
-local wantsGamepad -- The mode of the last press, nil until the first one after a login or reload.
+local isSwitching, wantsGamepad
 local afterCombat -- True for gamepad, false for mouse and keyboard, nil if no switch is pending.
 local quietUntil = 0
 
@@ -125,13 +124,13 @@ listener:SetScript("OnGamePadButtonDown", function() CorrectMode(true) end)
 
 -- WoW reloads immediately on a mode change and ignores changes from timers.
 -- Show the notice on press and switch on release or the next press. A press of the other mode replaces a waiting one.
--- A reload can swallow a press, so a release that comes before any press switches too.
+-- WoW loses keys pressed during the reload and the add-on cannot find out, so the notice says to wait.
 local modeButton = CreateFrame("Button", "SteamControllerCompanionModeButton")
 modeButton:RegisterForClicks("AnyDown", "AnyUp")
 modeButton:SetScript("OnClick", function(_, mode, isDown)
 	local isGamepad = mode == "gamepad"
 	local isStarting = not isSwitching or isGamepad ~= wantsGamepad
-	if isStarting and not isDown and wantsGamepad ~= nil then
+	if isStarting and not isDown then
 		return
 	end
 	isSwitching = false
@@ -147,9 +146,9 @@ modeButton:SetScript("OnClick", function(_, mode, isDown)
 		notice:Hide()
 		SetAfterCombat(wantsGamepad)
 		ns.Say("gamepad mode cannot change in combat. It changes the first time you press something after combat.")
-	elseif isStarting and isDown then
+	elseif isStarting then
 		isSwitching = true
-		ShowNotice("Release Menu to switch to\n%s mode.", wantsGamepad)
+		ShowNotice("Release Menu to switch to\n%s mode.\nWait for WoW to reload before you hold it again.", wantsGamepad)
 	else
 		notice:Hide()
 		SetMode(wantsGamepad)
