@@ -48,7 +48,7 @@ Steam Controller Companion is an add-on for World of Warcraft: Forever that lets
 
 You need Steam and a 2026 Steam Controller.
 
-Install the add-on, then follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the included controller layout to Steam. Start WoW from Steam and press R4 to open the map.
+Install the add-on, then follow the [setup guide](https://github.com/andornaut/SteamControllerCompanion/blob/main/docs/steam-setup.md) to add WoW and the included controller layout to Steam.
 
 Enter `/scc` to open the options. They also show whether WoW sees a gamepad and the last back button shortcut that WoW received.
 
