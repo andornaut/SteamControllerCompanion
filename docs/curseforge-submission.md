@@ -59,7 +59,7 @@ WoW reloads its interface each time you switch modes. Wait for it to finish befo
 
 If you hold Menu in combat, WoW can't switch modes right away. Wait for the notice after the fight, then click or press a key such as Space to finish the switch.
 
-In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option so a single tap only selects a target. It restores your setting in mouse and keyboard mode.
+In gamepad mode, the add-on turns off WoW's **Interact on Left Click** option so a single tap only selects a target. It restores your setting in mouse and keyboard mode.
 
 ## More
 
@@ -95,4 +95,4 @@ To upload releases automatically, [configure the release workflow](../README.md#
 
 The workflow uses the GitHub release notes as the changelog. It doesn't update the summary, description or images.
 
-Leave CurseForge's Automatic Packaging off to avoid uploading a second file for each release.
+Leave CurseForge's Automatic Packaging off to avoid uploading a second file for each release. The repository includes a `.pkgmeta` file in case we turn it on later.

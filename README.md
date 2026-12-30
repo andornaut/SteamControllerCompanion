@@ -65,7 +65,7 @@ If Steam starts in gamepad mode but WoW is in mouse and keyboard mode, wait two 
 
 ### Clicks
 
-In gamepad mode, the add-on turns off WoW's "Interact on Left Click" option so a left click only selects a target. Windows and buttons still respond as usual. Leave the option off so you can use left clicks to place ground spells and drag to turn the camera.
+In gamepad mode, the add-on turns off WoW's **Interact on Left Click** option so a left click only selects a target. Windows and buttons still respond as usual. Leave the option off so you can use left clicks to place ground spells and drag to turn the camera.
 
 When you switch to mouse and keyboard mode, the add-on restores your previous setting. If you remove the add-on in gamepad mode and used the option before, turn it back on manually.
 
@@ -83,14 +83,14 @@ After reconnecting the controller or waking your computer, check that WoW detect
 
 Outside combat, type `/scc` or open the options from the add-on menu by the minimap. By default, you can also hold <kbd>View</kbd>. Your choices apply to every character on your account.
 
+[![Options](./screenshots/options.png)](./screenshots/options.png)
+
 The four back buttons and **View (hold)** all offer the same actions:
 
 - **Movement:** Auto-run or Travel (mount or form)
 - **WoW windows:** Achievements, Bags, Calendar, Character, Friends, Group finder, Guild, Map, Quest log, Spellbook or Talents
 - **Open this add-on's options**
 - **None** to make the button do nothing
-
-[![Options](./screenshots/options.png)](./screenshots/options.png)
 
 If you choose **Travel (mount or form)** or **Achievements**, point to the selected action to see when you can use it.
 
