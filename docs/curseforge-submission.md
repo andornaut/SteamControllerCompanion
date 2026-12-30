@@ -25,7 +25,7 @@ These settings follow the order of the [CurseForge submission form](https://auth
 Use one line of up to 256 characters. Don't repeat the description.
 
 ```text
-Customize the back buttons of the 2026 Steam Controller in WoW Forever. Hold Menu to switch modes in Steam and WoW together.
+Choose what the back buttons of the 2026 Steam Controller do in WoW Forever, and switch Steam and WoW between gamepad and mouse and keyboard together.
 ```
 
 ### Description
@@ -33,7 +33,7 @@ Customize the back buttons of the 2026 Steam Controller in WoW Forever. Hold Men
 The description below is for version 0.0.1. On CurseForge, put links to other projects at the end. Don't link to downloads hosted elsewhere.
 
 ```markdown
-Steam Controller Companion includes a Steam layout for the 2026 Steam Controller and an add-on for World of Warcraft: Forever.
+Steam Controller Companion is an add-on for World of Warcraft: Forever that lets you choose what the four back buttons of the 2026 Steam Controller do. It also switches Steam and WoW between gamepad mode and mouse and keyboard mode together.
 
 ## Features
 

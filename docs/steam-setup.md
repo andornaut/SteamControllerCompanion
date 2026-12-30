@@ -1,6 +1,6 @@
 # Set up WoW and the layout in Steam
 
-Use a separate layout for WoW so your desktop and other games keep their usual controls.
+Start WoW from Steam so the layout applies only to WoW. Your other games and desktop keep their usual controls.
 
 ## Install the layout
 
