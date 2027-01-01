@@ -73,15 +73,15 @@ Adjust the pad controls, haptics, sensitivity and tap timing in Steam. The add-o
 
 ### Check your controller
 
-Outside combat, type `/scc` and look under **Setup** to see whether WoW detects a gamepad. The add-on can't tell which Steam layout you've selected. Press a back button and check **Last back button key** to see which shortcut WoW received.
+Outside combat, type `/scc` and look under **Setup** to see whether WoW detects a gamepad. The add-on can't tell which Steam layout you've selected. In gamepad mode, press a back button and check **Last back button key** to see which shortcut WoW received.
 
-The add-on records shortcuts in both modes, even when the options are closed. It also recognizes the same shortcuts from a keyboard and ignores an extra <kbd>Alt</kbd> if WoW reports one.
+The add-on records back button shortcuts in both of WoW's modes, even when the options are closed. It also recognizes the same shortcuts from a keyboard and ignores an extra <kbd>Alt</kbd> if WoW reports one.
 
 After reconnecting the controller or waking your computer, check that WoW detects the gamepad again. If Steam is in gamepad mode, press a gamepad button to put WoW back in that mode.
 
 ## Configuration
 
-Outside combat, type `/scc` or open the options from the add-on menu by the minimap. By default, you can also hold <kbd>View</kbd>. Your choices apply to every character on your account.
+Outside combat, type `/scc` or open the options from the add-on menu by the minimap. By default, you can also hold <kbd>View</kbd> in gamepad mode. Your choices apply to every character on your account.
 
 [![Options](./screenshots/options.png)](./screenshots/options.png)
 
@@ -92,7 +92,7 @@ The four back buttons and **View (hold)** all offer the same actions:
 - **Open this add-on's options**
 - **None** to make the button do nothing
 
-If you choose **Travel (mount or form)** or **Achievements**, point to the selected action to see when you can use it.
+If you choose **Travel (mount or form)**, **Achievements** or **Open this add-on's options**, point to the selected action to see when you can use it.
 
 To restore all five assignments, choose **Reset to defaults**, then **Press again to reset**.
 
@@ -100,10 +100,10 @@ To restore all five assignments, choose **Reset to defaults**, then **Press agai
 
 | Control                              | Key                                             |
 | ------------------------------------ | ----------------------------------------------- |
-| <kbd>L4</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F5</kbd>  |
-| <kbd>L5</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F6</kbd>  |
-| <kbd>R4</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F7</kbd>  |
-| <kbd>R5</kbd>                        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F8</kbd>  |
+| <kbd>L4</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F5</kbd>  |
+| <kbd>L5</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F6</kbd>  |
+| <kbd>R4</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F7</kbd>  |
+| <kbd>R5</kbd> in gamepad mode        | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F8</kbd>  |
 | Hold <kbd>Menu</kbd> in gamepad mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F9</kbd>  |
 | Hold <kbd>Menu</kbd> in desktop mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd> |
 | Hold <kbd>View</kbd> in gamepad mode | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F4</kbd>  |
@@ -123,7 +123,7 @@ make package  # build dist/SteamControllerCompanion-<version>.zip and its .sha25
 
 `npm install` adds a commit hook that formats the staged files with Prettier.
 
-The [tests](./tests) use a [stand-in for WoW's API](./tests/wow.lua). They check the keys sent by the four back buttons and by holding View in gamepad mode. They also check both Menu shortcuts.
+The [tests](./tests) run the add-on against a [stand-in for WoW's API](./tests/wow.lua). They also check that the bundled layout sends the keys the add-on expects for the four back buttons, holding View and both Menu shortcuts.
 
 Run [`scripts/compare-layout`](./scripts/compare-layout) to compare the bundled layout with Steam's Desktop Layout on your computer.
 
